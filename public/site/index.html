@@ -93,6 +93,7 @@
         .hero h1 em { font-style: normal; background: var(--accent-grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
         .hero-desc { font-size: 1.1rem; font-weight: 500; color: var(--text-secondary); max-width: 600px; line-height: 1.7; margin-bottom: 2.25rem; text-wrap: pretty; }
         .hero-desc strong { color: inherit; }
+        .hero-desc .desc-accent { color: var(--accent); }
         .hero-desc strong.brand-accent { color: var(--accent); font-size: calc(1em + 1pt); font-weight: 800; }
         .hero-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; }
         .hero-note { margin-top: 1rem; font-size: 0.82rem; color: var(--text-secondary); }
@@ -388,9 +389,8 @@
     <!-- 1. 첫 화면 -->
     <div class="container hero">
         <div class="hero-geometry" aria-hidden="true"><span class="geo-orbit"></span><span class="geo-frame"></span><span class="geo-grid"></span></div>
-        <p class="hero-kicker">소상공인·전문직·기업 맞춤 마케팅</p>
         <h1>홍보는 하는데<span class="h1-comma">,</span><br><span class="nowrap"><em>고객 문의</em>는 늘지가 않나요?</span></h1>
-        <p class="hero-desc"><strong><span class="nowrap">SNS 운영·홈페이지·AI 콘텐츠</span></strong><br><span class="nowrap">고객 유입·상담·구매전환 설계</span></p>
+        <p class="hero-desc"><strong><span class="nowrap">SNS·홈페이지·AI 콘텐츠</span></strong><br><span class="desc-accent"><span class="nowrap">고객 유입부터</span> <span class="nowrap">상담·구매 전환형으로 설계합니다</span></span></p>
         <div class="hero-actions">
             <a href="#apply" class="btn btn-primary" data-cta="hero">우리 사업 무료로 진단받기</a>
             <a href="#portfolio" class="btn btn-outline" data-cta="hero-portfolio">Portfolio 보기</a>
