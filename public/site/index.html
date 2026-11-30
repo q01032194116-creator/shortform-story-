@@ -126,6 +126,7 @@
         .channel-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.5rem; margin-top: 2rem; }
         .channel-pill { font-size: 0.82rem; font-weight: 600; color: var(--text-main); border: 1px solid var(--border-color); border-radius: 9999px; padding: 0.4rem 0.9rem; background: rgba(255,255,255,0.02); }
 
+        @media (min-width: 769px) { #needs .grid-3 { grid-template-columns: repeat(2, 1fr); max-width: 900px; margin: 0 auto; } }
         .needs-answer { margin-top: 3rem; text-align: center; }
         .needs-answer-lead { font-size: 1.6rem; font-weight: 700; line-height: 1.4; letter-spacing: -0.3px; text-wrap: balance; }
         .needs-answer-lead em { font-style: normal; background: var(--accent-grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
@@ -390,7 +391,7 @@
         <div class="hero-geometry" aria-hidden="true"><span class="geo-orbit"></span><span class="geo-frame"></span><span class="geo-grid"></span></div>
         <p class="hero-kicker">소상공인 · 전문직 · 기업을 위한 맞춤형 마케팅</p>
         <h1>홍보는 하는데<span class="h1-comma">,</span><br><span class="nowrap"><em>고객 문의</em>는 늘지 않나요?</span></h1>
-        <p class="hero-desc"><strong><span class="nowrap">SNS 콘텐츠, 홈페이지,</span> <span class="nowrap">AI 영상까지</span></strong><br>고객의 관심을 <span class="nowrap">실제 상담과 구매로</span> <span class="nowrap">이어지도록 설계합니다</span></p>
+        <p class="hero-desc"><strong><span class="nowrap">SNS 운영,</span> <span class="nowrap">홈페이지 · AI 영상제작</span></strong><br><span class="nowrap">실제 상담과 구매로</span> <span class="nowrap">이어지도록 설계합니다</span></p>
         <div class="hero-actions">
             <a href="#apply" class="btn btn-primary" data-cta="hero">우리 사업 무료로 진단받기</a>
             <a href="#packages" class="btn btn-outline">패키지 보기</a>
@@ -405,12 +406,10 @@
                 <h2 class="section-h2">혹시 이런 고민을 하고 계신가요?</h2>
             </div>
             <div class="grid-3">
-                <div class="card need-card reveal"><span class="need-num">01</span><h3 class="card-title">SNS 운영</h3><p class="card-desc">꾸준히 올리는데 고객 문의가 없어요.</p></div>
-                <div class="card need-card reveal"><span class="need-num">02</span><h3 class="card-title">시간 부족</h3><p class="card-desc">본업 때문에 홍보할 시간이 없어요.</p></div>
-                <div class="card need-card reveal"><span class="need-num">03</span><h3 class="card-title">광고비 부담</h3><p class="card-desc">광고비는 쓰는데 효과를 모르겠어요.</p></div>
-                <div class="card need-card reveal"><span class="need-num">04</span><h3 class="card-title">콘텐츠 제작</h3><p class="card-desc">영상과 디자인을 어떻게 만들지 모르겠어요.</p></div>
-                <div class="card need-card reveal"><span class="need-num">05</span><h3 class="card-title">홈페이지</h3><p class="card-desc">홈페이지가 있어도 고객 유입이 없어요.</p></div>
-                <div class="card need-card reveal"><span class="need-num">06</span><h3 class="card-title">성장 전략</h3><p class="card-desc">무엇부터 시작해야 할지 모르겠어요.</p></div>
+                <div class="card need-card reveal"><span class="need-num">01</span><h3 class="card-title">SNS 운영 · 시간 부족</h3><p class="card-desc">꾸준히 올리는데 고객 문의가 없어요.<br>본업 때문에 홍보할 시간이 없어요.</p></div>
+                <div class="card need-card reveal"><span class="need-num">02</span><h3 class="card-title">광고비 부담</h3><p class="card-desc">광고비는 쓰는데 효과를 모르겠어요.</p></div>
+                <div class="card need-card reveal"><span class="need-num">03</span><h3 class="card-title">콘텐츠 제작 · 홈페이지</h3><p class="card-desc">영상과 디자인을 어떻게 만들지 모르겠어요.<br>홈페이지가 있어도 고객 유입이 없어요.</p></div>
+                <div class="card need-card reveal"><span class="need-num">04</span><h3 class="card-title">성장 전략</h3><p class="card-desc">무엇부터 시작해야 할지 모르겠어요.</p></div>
             </div>
             <div class="needs-answer reveal">
                 <p class="needs-answer-lead">콘텐츠의 문제가 아니라<br><em>마케팅 전략의 문제</em>일 수 있습니다.</p>
