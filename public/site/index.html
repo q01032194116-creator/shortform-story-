@@ -62,7 +62,7 @@
         .nav-cta:hover { color: #FFFFFF; background: var(--bg-canvas); }
 
         /* Hero */
-        .hero { position: relative; isolation: isolate; min-height: clamp(560px, calc(100vh - 200px), 720px); padding-top: 6rem; padding-bottom: 7.5rem; text-align: left; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; overflow: visible; clip-path: inset(0 -100vw); }
+        .hero { position: relative; isolation: isolate; min-height: clamp(560px, calc(100vh - 200px), 720px); padding-top: 6rem; padding-bottom: 4rem; text-align: left; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; overflow: visible; clip-path: inset(0 -100vw); }
         .hero::before { content: ''; position: absolute; top: -6%; bottom: -6%; left: 50%; width: 100vw; transform: translate3d(-50%,0,0) scale(1.04); transform-origin: 72% 55%; z-index: -2; background: var(--bg-canvas) url('hero-bg-creator-camera-v11.jpg') 70% 22% / cover no-repeat; filter: brightness(1.02) saturate(1.05); animation: hero-camera-move 10s ease-in-out infinite alternate both; will-change: transform; backface-visibility: hidden; }
         .hero::after { content: ''; position: absolute; top: 0; bottom: 0; left: 50%; width: 100vw; transform: translateX(-50%); z-index: -1; background: linear-gradient(90deg, rgba(7,20,47,0.94) 0%, rgba(7,20,47,0.86) 28%, rgba(7,20,47,0.6) 44%, rgba(7,20,47,0.22) 60%, rgba(7,20,47,0) 76%), linear-gradient(0deg, rgba(7,20,47,0.75) 0%, rgba(7,20,47,0) 22%); }
         @keyframes hero-camera-move {
@@ -193,7 +193,7 @@
         .stat-label { font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.25rem; display: block; }
 
         /* Portfolio (기존 유지) */
-        .portfolio-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; }
+        .portfolio-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
         .pf-card { border-radius: var(--border-radius); overflow: hidden; border: 1px solid var(--border-color); transition: all 0.3s; background: var(--bg-card); }
         .pf-card:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(0,0,0,0.12); }
         a.pf-link { display: block; text-decoration: none; color: inherit; }
@@ -243,7 +243,7 @@
         .faq-item p { padding: 0 1.5rem 1.2rem; font-size: 0.92rem; color: var(--text-secondary); line-height: 1.65; }
 
         /* Apply */
-        .contact { padding: 5rem 0 7rem; border-top: 1px solid var(--border-color); }
+        .contact { padding: 5rem 0; border-top: 1px solid var(--border-color); }
         .contact-layout { display: grid; grid-template-columns: 1fr 1.2fr; gap: 3.5rem; align-items: start; }
         .contact-info h3 { font-size: 1.9rem; font-weight: 700; margin-bottom: 0.9rem; line-height: 1.3; text-wrap: balance; }
         .contact-info > p { color: var(--text-secondary); font-size: 0.95rem; line-height: 1.65; margin-bottom: 1.25rem; }
@@ -388,7 +388,6 @@
     <!-- 1. 첫 화면 -->
     <div class="container hero">
         <div class="hero-geometry" aria-hidden="true"><span class="geo-orbit"></span><span class="geo-frame"></span><span class="geo-grid"></span></div>
-        <span class="badge">첫 방문고객 · 선착순 10개 업체 무료 성장전략진단</span>
         <p class="hero-kicker">소상공인 · 전문직 · 기업을 위한 맞춤형 마케팅</p>
         <h1>홍보는 하는데<span class="h1-comma">,</span><br><span class="nowrap"><em>고객 문의</em>는 늘지 않나요?</span></h1>
         <p class="hero-desc"><strong><span class="nowrap">SNS 콘텐츠, 홈페이지,</span> <span class="nowrap">AI 영상까지</span></strong><br>고객의 관심을 <span class="nowrap">실제 상담과 구매로</span> <span class="nowrap">이어지도록 설계합니다</span></p>
@@ -396,14 +395,6 @@
             <a href="#apply" class="btn btn-primary" data-cta="hero">우리 사업 무료로 진단받기</a>
             <a href="#packages" class="btn btn-outline">패키지 보기</a>
         </div>
-        <section class="logo-cloud">
-            <div class="container">
-                <p class="logo-cloud-title">함께 성장하는 파트너</p>
-                <div class="logo-cloud-row">
-                    <span class="partner-logo">Pro9asset</span><span class="partner-logo">Pro9realty</span><span class="partner-logo">Luftsens (주)루프트센스</span><span class="partner-logo">불광사람사랑치과 외</span>
-                </div>
-            </div>
-        </section>
     </div>
 
     <!-- 2. 이런 분께 -->
@@ -424,6 +415,84 @@
             <div class="needs-answer reveal">
                 <p class="needs-answer-lead">콘텐츠의 문제가 아니라<br><em>마케팅 전략의 문제</em>일 수 있습니다.</p>
                 <p class="section-sub">숏폼스토리가 현재 상황을 진단하고<br>우리 사업에 맞는 해결책을 찾아드립니다.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. 다음 행동: 무료 성장전략진단 신청 (연습용) -->
+    <section class="contact" id="apply">
+        <div class="container">
+            <div class="contact-layout">
+                <div class="contact-info reveal">
+                    <span class="section-tag">FREE BUSINESS DIAGNOSIS</span>
+                    <h3>우리 사업은 지금<br>어디서 고객을 놓치고 있을까요?</h3>
+                    <p>막연한 홍보보다 정확한 진단이 먼저입니다.<br>우리 사업의 문제점과 성장 가능성을 확인해 보세요.</p>
+                    <div class="diag-box free">
+                        <div class="diag-head"><span class="diag-pill">무료</span><strong>맞춤형 무료 성장진단 리포트</strong></div>
+                        <ol class="diag-list">
+                            <li>현재 SNS·홈페이지 운영 상태 진단</li>
+                            <li>고객 유입을 방해하는 핵심 문제 3가지</li>
+                            <li>동종 업계 경쟁업체 간단 비교</li>
+                        </ol>
+                    </div>
+                    <div class="diag-box paid">
+                        <div class="diag-head"><span class="diag-pill">유료</span></div>
+                        <ol class="diag-list">
+                            <li>우리 사업에 맞는 콘텐츠 아이디어</li>
+                            <li>우선 실행해야 할 개선 방향 제안</li>
+                            <li>비즈니스 및 타깃 고객 심층 분석</li>
+                            <li>경쟁업체 분석과 브랜드 차별화 전략</li>
+                            <li>맞춤형 콘텐츠 기획 10가지</li>
+                            <li>고객 유입 및 상담 전환 전략</li>
+                            <li>90일 마케팅 실행 로드맵</li>
+                            <li>전문가 1:1 전략 컨설팅 외</li>
+                        </ol>
+                    </div>
+                    <div class="contact-chips">
+                        <span class="chip-label">바로 문의하고 싶다면</span>
+                        <a href="https://open.kakao.com/o/sHJEnMDc" target="_blank" rel="noopener" class="contact-chip" data-cta="kakao">💬 카카오톡 상담</a><a href="mailto:q01032194116@gmail.com?subject=%5B%EC%88%8F%ED%8F%BC%EC%8A%A4%ED%86%A0%EB%A6%AC%5D%20%EC%83%81%EB%8B%B4%20%EB%AC%B8%EC%9D%98" class="contact-chip" data-cta="email">✉️ q01032194116@gmail.com</a><a href="https://www.instagram.com/shortform_story/" target="_blank" rel="noopener" class="contact-chip" data-cta="instagram">📷 Instagram</a><a href="https://www.youtube.com/channel/UCqyDtzKl1yvLS82G8y_PuFQ" target="_blank" rel="noopener" class="contact-chip" data-cta="youtube">▶ YouTube</a><a href="tel:010-3219-4116" class="contact-chip" data-cta="tel">📞 010-3219-4116</a>
+                    </div>
+                </div>
+                <form class="form-box reveal" id="diagnosis-form" action="https://formsubmit.co/q01032194116@gmail.com" method="POST">
+                    <input type="hidden" name="_subject" value="[숏폼스토리] 무료 성장전략진단 신청이 도착했습니다">
+                    <input type="hidden" name="_template" value="table">
+                    <input type="hidden" name="_next" value="https://shortform-story.vercel.app/?submitted=1">
+                    <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+                    <div class="form-header-row"><span>무료 성장전략진단</span><span>약 1분</span></div>
+                    <h4 class="form-title">무료 성장전략진단 신청</h4>
+                    <p class="form-desc">아래 사전 질문에 답해 주시면 현재 상황에 맞춰 상담을 준비합니다.</p>
+                    <div class="input-row">
+                        <div class="input-group"><label for="f-name">성함 또는 기업명</label><input id="f-name" name="name" type="text" placeholder="홍길동 / 숏폼상사" required></div>
+                        <div class="input-group"><label for="f-phone">연락처</label><input id="f-phone" name="phone" type="tel" placeholder="010-0000-0000" required></div>
+                    </div>
+                    <div class="input-row">
+                        <div class="input-group"><label for="f-biz">업종</label><input id="f-biz" name="business" type="text" placeholder="예: 카페, 학원, 쇼핑몰"></div>
+                        <div class="input-group"><label for="f-goal">가장 원하는 목표</label>
+                            <select id="f-goal" name="goal">
+                                <option>신규 고객 확보 및 매출 성장</option>
+                                <option>브랜드 인지도 향상</option>
+                                <option>SNS 운영을 통한 효과적인 홍보</option>
+                                <option>기타</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="input-group"><label for="f-pkg">관심 있는 패키지</label>
+                        <select id="f-pkg" name="package">
+                            <option>아직 모르겠어요 (진단 후 결정)</option>
+                            <option>Basic 홍보 시작형</option>
+                            <option>Standard 고객 유입형</option>
+                            <option>Premium 브랜드 성장형</option>
+                            <option>홈페이지 제작 (협의)</option>
+                        </select>
+                    </div>
+                    <div class="input-group"><label for="f-msg">현재 운영 중인 채널과 고민</label><textarea id="f-msg" name="message" placeholder="예: 인스타그램은 운영 중인데 문의로 이어지지 않아요."></textarea></div>
+                    <label class="consent"><input type="checkbox" name="개인정보 수집·이용 동의" value="동의함" required> <span>[필수] 무료 성장전략진단 상담 안내를 위해 이름·연락처·업종·상담 내용을 수집·이용하는 데 동의합니다.</span></label>
+                    <button type="submit" class="btn btn-primary" style="width:100%;margin-top:0.5rem;" data-cta="form-submit">우리 사업 무료로 진단받기</button>
+                    <div class="practice-note" id="submit-note" role="status" aria-live="polite">
+                        <strong>신청이 접수되었습니다</strong>
+                        남겨주신 내용을 확인한 뒤 연락드리겠습니다. 바로 상담이 필요하시면 카카오톡 상담 또는 010-3219-4116으로 연락해 주세요.
+                    </div>
+                </form>
             </div>
         </div>
     </section>
@@ -617,9 +686,6 @@
                 <a href="#cardnews-projects" class="pf-card pf-link reveal"><img class="pf-thumb" src="portfolio/cardnews/dental-1.png" alt="카드뉴스 및 원페이지 릴스 미리보기" loading="lazy">
                     <div class="pf-info"><h4>카드뉴스 &amp; 원페이지 릴스</h4><span class="pf-en">Card News Content</span></div>
                 </a>
-                <a href="#character-logo-projects" class="pf-card pf-link reveal"><img class="pf-thumb" src="portfolio/dental-character.png" alt="불광사람사랑치과 치과 캐릭터 제작 사례">
-                    <div class="pf-info"><h4>브랜드 캐릭터 생성</h4><span class="pf-en">Character &amp; Logo Design</span></div>
-                </a>
             </div>
             <div class="video-project-gallery" id="ai-video-projects">
                 <div class="project-gallery-head reveal">
@@ -658,20 +724,6 @@
                     <figure class="cardnews-shot reveal"><div class="cardnews-shot-media"><img src="portfolio/cardnews/finance-1.png" alt="재테크 카드뉴스 1" loading="lazy"></div><figcaption><strong>재테크1</strong><span>Finance Card News 01</span></figcaption></figure>
                     <figure class="cardnews-shot reveal"><div class="cardnews-shot-media"><img src="portfolio/cardnews/finance-2.png" alt="재테크 카드뉴스 2" loading="lazy"></div><figcaption><strong>재테크2</strong><span>Finance Card News 02</span></figcaption></figure>
                     <figure class="cardnews-shot reveal"><div class="cardnews-shot-media"><img src="portfolio/cardnews/finance-3.png" alt="재테크 카드뉴스 3" loading="lazy"></div><figcaption><strong>재테크3</strong><span>Finance Card News 03</span></figcaption></figure>
-                </div>
-            </div>
-            <div class="project-gallery" id="character-logo-projects">
-                <div class="project-gallery-head reveal">
-                    <div><span class="section-tag">CHARACTER &amp; LOGO PROJECTS</span><h3>브랜드 캐릭터 생성</h3></div>
-                    <p>브랜드의 성격에 맞춰 제작한 실사 이미지와 캐릭터 디자인 사례입니다</p>
-                </div>
-                <div class="project-gallery-grid">
-                    <figure class="project-shot reveal"><img src="portfolio/dental-real.png" alt="불광사람사랑치과 실사 이미지" loading="lazy"><figcaption><strong>불광사람사랑치과 실사 이미지</strong><span>Dental Photoreal Visual</span></figcaption></figure>
-                    <figure class="project-shot reveal"><img src="portfolio/dental-character.png" alt="불광사람사랑치과 캐릭터 이미지" loading="lazy"><figcaption><strong>불광사람사랑치과 캐릭터 이미지</strong><span>Dental Character Design</span></figcaption></figure>
-                    <figure class="project-shot reveal"><img src="portfolio/violin-academy-real.png" alt="바이올린학원 실사 이미지" loading="lazy"><figcaption><strong>바이올린학원 실사 이미지</strong><span>Violin Academy Visual</span></figcaption></figure>
-                    <figure class="project-shot reveal"><img src="portfolio/certificate-site-real.png" alt="자격증 사이트 실사 이미지" loading="lazy"><figcaption><strong>자격증 사이트 실사 이미지</strong><span>Certificate Site Visual</span></figcaption></figure>
-                    <figure class="project-shot reveal"><img src="portfolio/jewelry-animal-character.png" alt="쥬얼리 동물 캐릭터 이미지" loading="lazy"><figcaption><strong>쥬얼리 동물 캐릭터 이미지</strong><span>Jewelry Animal Character</span></figcaption></figure>
-                    <figure class="project-shot reveal"><img src="portfolio/real-estate-office-real.png" alt="공인중개사사무소 실사 이미지" loading="lazy"><figcaption><strong>공인중개사사무소 실사 이미지</strong><span>Real Estate Office Visual</span></figcaption></figure>
                 </div>
             </div>
         </div>
@@ -718,83 +770,6 @@
         </div>
     </section>
 
-    <!-- 9. 다음 행동: 무료 성장전략진단 신청 (연습용) -->
-    <section class="contact" id="apply">
-        <div class="container">
-            <div class="contact-layout">
-                <div class="contact-info reveal">
-                    <span class="section-tag">FREE BUSINESS DIAGNOSIS</span>
-                    <h3>우리 사업은 지금<br>어디서 고객을 놓치고 있을까요?</h3>
-                    <p>막연한 홍보보다 정확한 진단이 먼저입니다.<br>우리 사업의 문제점과 성장 가능성을 확인해 보세요.</p>
-                    <div class="diag-box free">
-                        <div class="diag-head"><span class="diag-pill">무료</span><strong>맞춤형 무료 성장진단 리포트</strong></div>
-                        <ol class="diag-list">
-                            <li>현재 SNS·홈페이지 운영 상태 진단</li>
-                            <li>고객 유입을 방해하는 핵심 문제 3가지</li>
-                            <li>동종 업계 경쟁업체 간단 비교</li>
-                        </ol>
-                    </div>
-                    <div class="diag-box paid">
-                        <div class="diag-head"><span class="diag-pill">유료</span></div>
-                        <ol class="diag-list">
-                            <li>우리 사업에 맞는 콘텐츠 아이디어</li>
-                            <li>우선 실행해야 할 개선 방향 제안</li>
-                            <li>비즈니스 및 타깃 고객 심층 분석</li>
-                            <li>경쟁업체 분석과 브랜드 차별화 전략</li>
-                            <li>맞춤형 콘텐츠 기획 10가지</li>
-                            <li>고객 유입 및 상담 전환 전략</li>
-                            <li>90일 마케팅 실행 로드맵</li>
-                            <li>전문가 1:1 전략 컨설팅 외</li>
-                        </ol>
-                    </div>
-                    <div class="contact-chips">
-                        <span class="chip-label">바로 문의하고 싶다면</span>
-                        <a href="https://open.kakao.com/o/sHJEnMDc" target="_blank" rel="noopener" class="contact-chip" data-cta="kakao">💬 카카오톡 상담</a><a href="mailto:q01032194116@gmail.com?subject=%5B%EC%88%8F%ED%8F%BC%EC%8A%A4%ED%86%A0%EB%A6%AC%5D%20%EC%83%81%EB%8B%B4%20%EB%AC%B8%EC%9D%98" class="contact-chip" data-cta="email">✉️ q01032194116@gmail.com</a><a href="https://www.instagram.com/shortform_story/" target="_blank" rel="noopener" class="contact-chip" data-cta="instagram">📷 Instagram</a><a href="https://www.youtube.com/channel/UCqyDtzKl1yvLS82G8y_PuFQ" target="_blank" rel="noopener" class="contact-chip" data-cta="youtube">▶ YouTube</a><a href="tel:010-3219-4116" class="contact-chip" data-cta="tel">📞 010-3219-4116</a>
-                    </div>
-                </div>
-                <form class="form-box reveal" id="diagnosis-form" action="https://formsubmit.co/q01032194116@gmail.com" method="POST">
-                    <input type="hidden" name="_subject" value="[숏폼스토리] 무료 성장전략진단 신청이 도착했습니다">
-                    <input type="hidden" name="_template" value="table">
-                    <input type="hidden" name="_next" value="https://shortform-story.vercel.app/?submitted=1">
-                    <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
-                    <div class="form-header-row"><span>무료 성장전략진단</span><span>약 1분</span></div>
-                    <h4 class="form-title">무료 성장전략진단 신청</h4>
-                    <p class="form-desc">아래 사전 질문에 답해 주시면 현재 상황에 맞춰 상담을 준비합니다.</p>
-                    <div class="input-row">
-                        <div class="input-group"><label for="f-name">성함 또는 기업명</label><input id="f-name" name="name" type="text" placeholder="홍길동 / 숏폼상사" required></div>
-                        <div class="input-group"><label for="f-phone">연락처</label><input id="f-phone" name="phone" type="tel" placeholder="010-0000-0000" required></div>
-                    </div>
-                    <div class="input-row">
-                        <div class="input-group"><label for="f-biz">업종</label><input id="f-biz" name="business" type="text" placeholder="예: 카페, 학원, 쇼핑몰"></div>
-                        <div class="input-group"><label for="f-goal">가장 원하는 목표</label>
-                            <select id="f-goal" name="goal">
-                                <option>신규 고객 확보 및 매출 성장</option>
-                                <option>브랜드 인지도 향상</option>
-                                <option>SNS 운영을 통한 효과적인 홍보</option>
-                                <option>기타</option>
-                            </select>
-                        </div>
-                    </div>
-                    <div class="input-group"><label for="f-pkg">관심 있는 패키지</label>
-                        <select id="f-pkg" name="package">
-                            <option>아직 모르겠어요 (진단 후 결정)</option>
-                            <option>Basic 홍보 시작형</option>
-                            <option>Standard 고객 유입형</option>
-                            <option>Premium 브랜드 성장형</option>
-                            <option>홈페이지 제작 (협의)</option>
-                        </select>
-                    </div>
-                    <div class="input-group"><label for="f-msg">현재 운영 중인 채널과 고민</label><textarea id="f-msg" name="message" placeholder="예: 인스타그램은 운영 중인데 문의로 이어지지 않아요."></textarea></div>
-                    <label class="consent"><input type="checkbox" name="개인정보 수집·이용 동의" value="동의함" required> <span>[필수] 무료 성장전략진단 상담 안내를 위해 이름·연락처·업종·상담 내용을 수집·이용하는 데 동의합니다.</span></label>
-                    <button type="submit" class="btn btn-primary" style="width:100%;margin-top:0.5rem;" data-cta="form-submit">우리 사업 무료로 진단받기</button>
-                    <div class="practice-note" id="submit-note" role="status" aria-live="polite">
-                        <strong>신청이 접수되었습니다</strong>
-                        남겨주신 내용을 확인한 뒤 연락드리겠습니다. 바로 상담이 필요하시면 카카오톡 상담 또는 010-3219-4116으로 연락해 주세요.
-                    </div>
-                </form>
-            </div>
-        </div>
-    </section>
 
     <div class="submit-toast" id="submit-toast" role="status" aria-live="polite">
         <div><strong>신청이 접수되었습니다.</strong><span>남겨주신 내용을 확인한 뒤 연락드리겠습니다.</span></div>
