@@ -253,6 +253,18 @@
         .promise-list { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; margin-bottom: 1.75rem; }
         .promise-list li { display: flex; gap: 0.75rem; align-items: flex-start; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--border-radius); padding: 0.85rem 1rem; font-size: 0.88rem; line-height: 1.5; }
         .promise-list b { color: var(--primary); flex-shrink: 0; }
+        .diag-box { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; padding: 1rem 1.15rem; margin-bottom: 0.9rem; }
+        .diag-box.free { border-color: rgba(79,216,196,0.55); box-shadow: 0 0 0 1px rgba(79,216,196,0.15); }
+        .diag-head { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.6rem; }
+        .diag-head strong { font-size: 0.98rem; }
+        .diag-pill { font-size: 0.72rem; font-weight: 800; border-radius: 9999px; padding: 0.2rem 0.65rem; color: var(--bg-canvas); background: var(--accent); }
+        .diag-box.paid .diag-pill { background: var(--primary); }
+        .diag-list { list-style: none; counter-reset: d; display: flex; flex-direction: column; gap: 0.4rem; }
+        .diag-list li { counter-increment: d; display: flex; gap: 0.6rem; align-items: flex-start; font-size: 0.88rem; line-height: 1.5; }
+        .diag-list li::before { content: counter(d); flex-shrink: 0; width: 1.35rem; height: 1.35rem; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 0.72rem; font-weight: 800; color: var(--accent); border: 1px solid rgba(79,216,196,0.5); margin-top: 0.05rem; }
+        .diag-box.paid .diag-list li::before { color: var(--primary); border-color: rgba(252,211,77,0.5); }
+        .diag-box.paid .diag-list { display: grid; grid-template-columns: 1fr 1fr; gap: 0.45rem 1rem; }
+        .diag-box + .contact-chips { margin-top: 1.25rem; }
         .contact-chips { display: flex; flex-wrap: wrap; gap: 0.6rem; }
         .contact-chip { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.6rem 1rem; border-radius: var(--border-radius); border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-main); font-size: 0.85rem; font-weight: 600; text-decoration: none; transition: all 0.25s; white-space: nowrap; }
         .contact-chip:hover { border-color: var(--primary); transform: translateY(-2px); }
@@ -329,6 +341,7 @@
             .ad-shot-media, .cardnews-shot-media { height: auto; min-height: 280px; max-height: 560px; }
             .contact-layout, .input-row { grid-template-columns: 1fr; }
             /* 휴대폰 줄간격·줄바꿈 보정 */
+            .diag-box.paid .diag-list { grid-template-columns: 1fr; }
             .needs-answer-lead { font-size: 1.3rem; }
             .nav { padding: 0.75rem 0; }
             .nav-logo-kicker { font-size: 0.72rem; }
@@ -714,14 +727,30 @@
         <div class="container">
             <div class="contact-layout">
                 <div class="contact-info reveal">
-                    <span class="section-tag">FREE DIAGNOSIS</span>
-                    <h3>비즈니스에 맞는 성장 전략,<br>무료로 진단받아 보세요</h3>
-                    <p>첫 방문고객, <span class="nowrap">선착순 10개 업체</span> <span class="nowrap">무료 성장전략 신청 및</span> <span class="nowrap">Standard 이상 구매고객</span> <span class="nowrap">20% 추가할인</span></p>
-                    <ul class="promise-list">
-                        <li><b>①</b>간단한 사전 질문을 통해 현재 상황을 파악하고 필요한 내용 중심으로 상담합니다.</li>
-                        <li><b>②</b>예산에 맞는 최적의 솔루션을 제안합니다. 불필요한 서비스는 권하지 않습니다.</li>
-                        <li><b>③</b>무료 전략진단 후 계약 여부는 고객이 자유롭게 결정합니다.</li>
-                    </ul>
+                    <span class="section-tag">FREE BUSINESS DIAGNOSIS</span>
+                    <h3>우리 사업은 지금<br>어디서 고객을 놓치고 있을까요?</h3>
+                    <p>막연한 홍보보다 정확한 진단이 먼저입니다.<br>우리 사업의 문제점과 성장 가능성을 확인해 보세요.</p>
+                    <div class="diag-box free">
+                        <div class="diag-head"><span class="diag-pill">무료</span><strong>맞춤형 무료 성장진단 리포트</strong></div>
+                        <ol class="diag-list">
+                            <li>현재 SNS·홈페이지 운영 상태 진단</li>
+                            <li>고객 유입을 방해하는 핵심 문제 3가지</li>
+                            <li>동종 업계 경쟁업체 간단 비교</li>
+                        </ol>
+                    </div>
+                    <div class="diag-box paid">
+                        <div class="diag-head"><span class="diag-pill">유료</span></div>
+                        <ol class="diag-list">
+                            <li>우리 사업에 맞는 콘텐츠 아이디어</li>
+                            <li>우선 실행해야 할 개선 방향 제안</li>
+                            <li>비즈니스 및 타깃 고객 심층 분석</li>
+                            <li>경쟁업체 분석과 브랜드 차별화 전략</li>
+                            <li>맞춤형 콘텐츠 기획 10가지</li>
+                            <li>고객 유입 및 상담 전환 전략</li>
+                            <li>90일 마케팅 실행 로드맵</li>
+                            <li>전문가 1:1 전략 컨설팅 외</li>
+                        </ol>
+                    </div>
                     <div class="contact-chips">
                         <span class="chip-label">바로 문의하고 싶다면</span>
                         <a href="https://open.kakao.com/o/sHJEnMDc" target="_blank" rel="noopener" class="contact-chip" data-cta="kakao">💬 카카오톡 상담</a><a href="mailto:q01032194116@gmail.com?subject=%5B%EC%88%8F%ED%8F%BC%EC%8A%A4%ED%86%A0%EB%A6%AC%5D%20%EC%83%81%EB%8B%B4%20%EB%AC%B8%EC%9D%98" class="contact-chip" data-cta="email">✉️ q01032194116@gmail.com</a><a href="https://www.instagram.com/shortform_story/" target="_blank" rel="noopener" class="contact-chip" data-cta="instagram">📷 Instagram</a><a href="https://www.youtube.com/channel/UCqyDtzKl1yvLS82G8y_PuFQ" target="_blank" rel="noopener" class="contact-chip" data-cta="youtube">▶ YouTube</a><a href="tel:010-3219-4116" class="contact-chip" data-cta="tel">📞 010-3219-4116</a>
