@@ -357,6 +357,30 @@
             .contact-chip { white-space: nowrap; font-size: 0.8rem; padding: 0.55rem 0.85rem; }
             .footer-biz { line-height: 1.9; }
 
+            /* 모바일 여백·갤러리 정리 */
+            html, body { overflow-x: clip; }
+            .container { padding-left: 1.15rem; padding-right: 1.15rem; }
+            .nav-wrap { gap: 0.6rem; min-width: 0; }
+            .nav-logo { min-width: 0; }
+            .block { padding: 3.25rem 0; }
+            .section-header { margin-bottom: 1.75rem; }
+            .section-h2 { line-height: 1.32; }
+            .section-sub { line-height: 1.65; }
+            .needs-answer { margin-top: 1.75rem; }
+            .project-gallery, .video-project-gallery, .ad-project-gallery, .cardnews-project-gallery { margin-top: 2.5rem; padding-top: 2.25rem; }
+            .project-gallery-head { margin-bottom: 1.1rem; }
+            .project-gallery-head h3 { font-size: 1.4rem; }
+            .video-gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: none; gap: 0.75rem; }
+            .ad-gallery-grid, .cardnews-gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+            .cardnews-shot, .cardnews-shot:nth-child(n+4) { grid-column: span 1; }
+            .ad-shot-media, .cardnews-shot-media { height: auto; min-height: 0; max-height: none; aspect-ratio: 1 / 1; padding: 0.4rem; }
+            .project-shot figcaption, .video-shot figcaption, .ad-shot figcaption, .cardnews-shot figcaption { padding: 0.65rem 0.7rem 0.75rem; }
+            .project-shot strong, .video-shot strong, .ad-shot strong, .cardnews-shot strong { font-size: 0.8rem; word-break: keep-all; }
+            .project-shot span, .video-shot span, .ad-shot span, .cardnews-shot span { font-size: 0.6rem; letter-spacing: 0.02em; }
+            .grid-3, .test-grid, .flow, .services .grid { gap: 0.9rem; }
+            .test-card { padding: 1.4rem 1.3rem; }
+            .contact-layout { gap: 1.75rem; }
+            p, li, .card-desc { word-break: keep-all; overflow-wrap: anywhere; }
             .sticky-cta { display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 90; padding: 0.7rem 1rem calc(0.7rem + env(safe-area-inset-bottom)); background: rgba(7,20,47,0.96); border-top: 1px solid var(--border-color); }
             .sticky-cta .btn { width: 100%; }
             footer { padding-bottom: 6rem; }
@@ -410,7 +434,7 @@
                 <div class="card need-card reveal"><span class="need-num">03</span><h3 class="card-title">전략 부족</h3><p class="card-desc">무엇부터 시작해야 할지 모르겠어요.</p></div>
             </div>
             <div class="needs-answer reveal">
-                <p class="needs-answer-lead">막연한 홍보보다, <em>정확한 전략</em>이 먼저입니다.</p>
+                <p class="needs-answer-lead"><span class="nowrap">막연한 홍보보다,</span> <span class="nowrap"><em>정확한 전략</em>이 먼저입니다.</span></p>
             </div>
         </div>
     </section>
