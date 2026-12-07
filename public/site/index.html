@@ -222,6 +222,18 @@
         .cardnews-shot { grid-column: span 2; }
         .cardnews-shot:nth-child(n+4) { grid-column: span 3; }
         .cardnews-shot-media { height: 500px; display: flex; align-items: center; justify-content: center; padding: 1rem; background: #05060a; }
+        .cn-carousel { position: relative; padding: 0 !important; display: block !important; }
+        .cn-track { display: flex; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+        .cn-track::-webkit-scrollbar { display: none; }
+        .cn-slide { flex: 0 0 100%; height: 100%; scroll-snap-align: center; display: flex; align-items: center; justify-content: center; padding: 1rem 1rem 2rem; }
+        .cardnews-shot .cn-slide img { width: 100%; height: 100%; object-fit: contain; user-select: none; }
+        .cn-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.25); background: rgba(5,6,10,0.65); color: #fff; font-size: 1.5rem; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0 0 3px; z-index: 2; }
+        .cn-prev { left: 8px; } .cn-next { right: 8px; }
+        .cn-nav:disabled { opacity: 0.25; cursor: default; }
+        .cn-count { position: absolute; top: 10px; right: 10px; z-index: 2; padding: 0.2rem 0.55rem; border-radius: 999px; background: rgba(5,6,10,0.7); color: #fff !important; font-size: 0.7rem !important; letter-spacing: 0 !important; margin: 0 !important; text-transform: none !important; }
+        .cn-dots { position: absolute; left: 0; right: 0; bottom: 10px; display: flex; justify-content: center; gap: 6px; z-index: 2; }
+        .cn-dot { width: 7px; height: 7px; padding: 0; border: 0; border-radius: 50%; background: rgba(255,255,255,0.3); cursor: pointer; }
+        .cn-dot.is-active { background: var(--accent); width: 18px; border-radius: 4px; }
 
         /* Testimonials */
         .test-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
@@ -374,6 +386,11 @@
             .ad-gallery-grid, .cardnews-gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
             .cardnews-shot, .cardnews-shot:nth-child(n+4) { grid-column: span 1; }
             .ad-shot-media, .cardnews-shot-media { height: auto; min-height: 0; max-height: none; aspect-ratio: 1 / 1; padding: 0.4rem; }
+            .cn-slide { padding: 0.4rem 0.4rem 1.4rem; }
+            .cn-nav { width: 28px; height: 28px; font-size: 1.2rem; }
+            .cn-prev { left: 4px; } .cn-next { right: 4px; }
+            .cn-dots { bottom: 6px; gap: 4px; } .cn-dot { width: 5px; height: 5px; } .cn-dot.is-active { width: 12px; }
+            .cn-count { top: 6px; right: 6px; font-size: 0.6rem !important; }
             .project-shot figcaption, .video-shot figcaption, .ad-shot figcaption, .cardnews-shot figcaption { padding: 0.65rem 0.7rem 0.75rem; }
             .project-shot strong, .video-shot strong, .ad-shot strong, .cardnews-shot strong { font-size: 0.8rem; word-break: keep-all; }
             .project-shot span, .video-shot span, .ad-shot span, .cardnews-shot span { font-size: 0.6rem; letter-spacing: 0.02em; }
@@ -520,7 +537,7 @@
                     <figure class="cardnews-shot reveal"><div class="cardnews-shot-media"><img src="portfolio/cardnews/dental-1.png" alt="치과 카드뉴스 1" loading="lazy"></div><figcaption><strong>치과1</strong><span>Dental Card News 01</span></figcaption></figure>
                     <figure class="cardnews-shot reveal"><div class="cardnews-shot-media"><img src="portfolio/cardnews/dental-2.png" alt="치과 카드뉴스 2" loading="lazy"></div><figcaption><strong>치과2</strong><span>Dental Card News 02</span></figcaption></figure>
                     <figure class="cardnews-shot reveal"><div class="cardnews-shot-media"><img src="portfolio/cardnews/finance-1.png" alt="재테크 카드뉴스 1" loading="lazy"></div><figcaption><strong>재테크1</strong><span>Finance Card News 01</span></figcaption></figure>
-                    <figure class="cardnews-shot reveal"><div class="cardnews-shot-media"><img src="portfolio/cardnews/finance-2.png" alt="재테크 카드뉴스 2" loading="lazy"></div><figcaption><strong>재테크2</strong><span>Finance Card News 02</span></figcaption></figure>
+                    <figure class="cardnews-shot reveal"><div class="cardnews-shot-media cn-carousel" aria-roledescription="carousel" aria-label="재테크 카드뉴스 2"><div class="cn-track"><div class="cn-slide"><img src="portfolio/cardnews/finance-2-carousel/01.jpg" alt="재테크 카드뉴스 2 - 표지: 내일 나스닥 선물, 딱 이 4가지만 보고 들어가세요" loading="eager" draggable="false"></div><div class="cn-slide"><img src="portfolio/cardnews/finance-2-carousel/02.jpg" alt="재테크 카드뉴스 2 - 01 금요일 2%대 급락, 이어질까?" loading="lazy" draggable="false"></div><div class="cn-slide"><img src="portfolio/cardnews/finance-2-carousel/03.jpg" alt="재테크 카드뉴스 2 - 02 이번 주 수요일, 금리 인상이 유력해요" loading="lazy" draggable="false"></div><div class="cn-slide"><img src="portfolio/cardnews/finance-2-carousel/04.jpg" alt="재테크 카드뉴스 2 - 03 고용 감소에도 인상 기조는 그대로" loading="lazy" draggable="false"></div><div class="cn-slide"><img src="portfolio/cardnews/finance-2-carousel/05.jpg" alt="재테크 카드뉴스 2 - 04 목요일 밤, 11월 CPI가 나와요" loading="lazy" draggable="false"></div><div class="cn-slide"><img src="portfolio/cardnews/finance-2-carousel/06.jpg" alt="재테크 카드뉴스 2 - 방향 예측보다 일정 체크가 먼저" loading="lazy" draggable="false"></div><div class="cn-slide"><img src="portfolio/cardnews/finance-2-carousel/07.jpg" alt="재테크 카드뉴스 2 - 이번 주 내내 저장해 두세요" loading="lazy" draggable="false"></div></div><button type="button" class="cn-nav cn-prev" aria-label="이전 카드">&#8249;</button><button type="button" class="cn-nav cn-next" aria-label="다음 카드">&#8250;</button><span class="cn-count">1 / 7</span><div class="cn-dots"><button type="button" class="cn-dot is-active" aria-label="1번째 카드"></button><button type="button" class="cn-dot" aria-label="2번째 카드"></button><button type="button" class="cn-dot" aria-label="3번째 카드"></button><button type="button" class="cn-dot" aria-label="4번째 카드"></button><button type="button" class="cn-dot" aria-label="5번째 카드"></button><button type="button" class="cn-dot" aria-label="6번째 카드"></button><button type="button" class="cn-dot" aria-label="7번째 카드"></button></div></div><figcaption><strong>재테크2</strong><span>Finance Card News 02</span></figcaption></figure>
                     <figure class="cardnews-shot reveal"><div class="cardnews-shot-media"><img src="portfolio/cardnews/finance-3.png" alt="재테크 카드뉴스 3" loading="lazy"></div><figcaption><strong>재테크3</strong><span>Finance Card News 03</span></figcaption></figure>
                 </div>
             </div>
@@ -915,5 +932,16 @@
         try { history.replaceState(null, '', location.pathname); } catch (e) {}
     }
     </script>
+<script>
+document.querySelectorAll('.cn-carousel').forEach(function(c){
+  var t=c.querySelector('.cn-track'),s=t.children,n=s.length,dots=c.querySelectorAll('.cn-dot'),cnt=c.querySelector('.cn-count'),pv=c.querySelector('.cn-prev'),nx=c.querySelector('.cn-next'),cur=0;
+  function go(i){i=Math.max(0,Math.min(n-1,i));t.scrollTo({left:i*t.clientWidth,behavior:'smooth'});}
+  function upd(){cur=Math.round(t.scrollLeft/Math.max(1,t.clientWidth));dots.forEach(function(d,k){d.classList.toggle('is-active',k===cur)});cnt.textContent=(cur+1)+' / '+n;pv.disabled=cur===0;nx.disabled=cur===n-1;}
+  pv.addEventListener('click',function(e){e.preventDefault();go(cur-1)});nx.addEventListener('click',function(e){e.preventDefault();go(cur+1)});
+  dots.forEach(function(d,k){d.addEventListener('click',function(){go(k)})});
+  var tm;t.addEventListener('scroll',function(){clearTimeout(tm);tm=setTimeout(upd,60)},{passive:true});
+  window.addEventListener('resize',function(){t.scrollLeft=cur*t.clientWidth});upd();
+});
+</script>
 </body>
 </html>
