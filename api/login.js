@@ -3,7 +3,7 @@ import { COOKIE, makeSession, body } from './_lib.js';
 
 export default async function handler(req, res) {
   if (req.method === 'DELETE') {
-    res.setHeader('Set-Cookie', `${COOKIE}=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Strict`);
+    res.setHeader('Set-Cookie', `${COOKIE}=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax`);
     return res.status(200).json({ ok: true });
   }
   if (req.method !== 'POST') return res.status(405).end();
@@ -15,6 +15,6 @@ export default async function handler(req, res) {
     await new Promise(r => setTimeout(r, 800));
     return res.status(401).json({ error: '비밀번호가 맞지 않습니다.' });
   }
-  res.setHeader('Set-Cookie', `${COOKIE}=${encodeURIComponent(makeSession())}; Path=/; Max-Age=${7 * 86400}; HttpOnly; Secure; SameSite=Strict`);
+  res.setHeader('Set-Cookie', `${COOKIE}=${encodeURIComponent(makeSession())}; Path=/; Max-Age=${7 * 86400}; HttpOnly; Secure; SameSite=Lax`);
   res.status(200).json({ ok: true });
 }
