@@ -50,6 +50,9 @@ export async function writeJson(pathname, data, opts = {}) {
 }
 export { put, get, list, del };
 
+// 신청자 개인정보는 비공개(Private) 저장소에 따로 보관
+export const LEADS = () => ({ token: process.env.LEADS_READ_WRITE_TOKEN });
+
 // Upstash Redis (방문 통계용, 연결된 경우에만)
 export function redisConf() {
   const url = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
