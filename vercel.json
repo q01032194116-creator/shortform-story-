@@ -1,5 +1,10 @@
 {
+  "installCommand": "cd api && npm install --no-audit --no-fund",
   "redirects": [
-    { "source": "/home.html", "destination": "/", "permanent": true }
+    { "source": "/home.html", "destination": "/", "permanent": true },
+    { "source": "/admin", "destination": "/admin/", "permanent": false }
+  ],
+  "headers": [
+    { "source": "/admin/(.*)", "headers": [ { "key": "X-Robots-Tag", "value": "noindex, nofollow" }, { "key": "Cache-Control", "value": "no-store" } ] }
   ]
 }

@@ -430,8 +430,8 @@
     <!-- 1. 첫 화면 -->
     <div class="container hero">
         <div class="hero-geometry" aria-hidden="true"><span class="geo-orbit"></span><span class="geo-frame"></span><span class="geo-grid"></span></div>
-        <h1><span class="nowrap">홍보는 하고 있는데<span class="h1-comma">,</span></span><br><span class="nowrap">왜 <em>고객</em>은 늘지 않을까요?</span></h1>
-        <p class="hero-desc"><span class="desc-accent"><span class="nowrap">무엇부터 시작해야 할지</span> <span class="nowrap">모르겠다면,</span> <span class="nowrap">무료 진단부터 받아보세요</span></span></p>
+        <h1 data-edit="hero.title"><span class="nowrap">홍보는 하고 있는데<span class="h1-comma">,</span></span><br><span class="nowrap">왜 <em>고객</em>은 늘지 않을까요?</span></h1>
+        <p class="hero-desc" data-edit="hero.desc"><span class="desc-accent"><span class="nowrap">무엇부터 시작해야 할지</span> <span class="nowrap">모르겠다면,</span> <span class="nowrap">무료 진단부터 받아보세요</span></span></p>
         <div class="hero-actions">
             <a href="#apply" class="btn btn-primary" data-cta="hero">우리 사업 무료로 진단받기</a>
             <a href="#portfolio" class="btn btn-outline" data-cta="hero-portfolio">Portfolio 보기</a>
@@ -507,13 +507,13 @@
                     <div><span class="section-tag">AI VIDEO PROJECTS</span><h3>AI 영상제작</h3></div>
                     <p>아이디어에 움직임과 이야기를 더해 목적에 맞는 영상으로 완성합니다.</p>
                 </div>
-                <div class="video-gallery-grid">
-                    <figure class="video-shot reveal"><video controls playsinline preload="none" poster="portfolio/videos/posters/dental-real.jpg" aria-label="불광사람사랑치과 실사 영상"><source src="portfolio/videos/dental-real.mp4" type="video/mp4"></video><figcaption><strong>불광사람사랑치과 실사 영상</strong><span>Dental Photoreal Video</span></figcaption></figure>
-                    <figure class="video-shot reveal"><video controls playsinline preload="none" poster="portfolio/videos/posters/dental-character.jpg" aria-label="불광사람사랑치과 캐릭터 영상"><source src="portfolio/videos/dental-character.mp4" type="video/mp4"></video><figcaption><strong>불광사람사랑치과 캐릭터 영상</strong><span>Dental Character Video</span></figcaption></figure>
-                    <figure class="video-shot reveal"><video controls playsinline preload="none" poster="portfolio/videos/posters/finance-channel-character.jpg" aria-label="재테크 채널 캐릭터 영상"><source src="portfolio/videos/finance-channel-character.mp4" type="video/mp4"></video><figcaption><strong>재테크 채널 캐릭터 영상</strong><span>Finance Channel Character</span></figcaption></figure>
-                    <figure class="video-shot reveal"><video controls playsinline preload="none" poster="portfolio/videos/posters/jewelry-character.jpg" aria-label="쥬얼리 캐릭터 영상"><source src="portfolio/videos/jewelry-character.mp4" type="video/mp4"></video><figcaption><strong>쥬얼리 캐릭터 영상</strong><span>Jewelry Character Video</span></figcaption></figure>
-                    <figure class="video-shot reveal"><video controls playsinline preload="none" poster="portfolio/videos/posters/health-food-character.jpg" aria-label="건강식품 캐릭터 영상"><source src="portfolio/videos/health-food-character.mp4" type="video/mp4"></video><figcaption><strong>건강식품 캐릭터 영상</strong><span>Health Food Character Video</span></figcaption></figure>
-                    <figure class="video-shot reveal"><video controls playsinline preload="none" poster="portfolio/videos/posters/health-food-character-v2.jpg" aria-label="건강식품 캐릭터 영상"><source src="portfolio/videos/health-food-character-v2.mp4" type="video/mp4"></video><figcaption><strong>건강식품 캐릭터 영상</strong><span>Health Food Character Video</span></figcaption></figure>
+                <div class="video-gallery-grid" data-pf-gallery="video">
+                    <figure class="video-shot reveal" data-pf-id="v1"><video controls playsinline preload="none" poster="portfolio/videos/posters/dental-real.jpg" aria-label="불광사람사랑치과 실사 영상"><source src="portfolio/videos/dental-real.mp4" type="video/mp4"></video><figcaption><strong>불광사람사랑치과 실사 영상</strong><span>Dental Photoreal Video</span></figcaption></figure>
+                    <figure class="video-shot reveal" data-pf-id="v2"><video controls playsinline preload="none" poster="portfolio/videos/posters/dental-character.jpg" aria-label="불광사람사랑치과 캐릭터 영상"><source src="portfolio/videos/dental-character.mp4" type="video/mp4"></video><figcaption><strong>불광사람사랑치과 캐릭터 영상</strong><span>Dental Character Video</span></figcaption></figure>
+                    <figure class="video-shot reveal" data-pf-id="v3"><video controls playsinline preload="none" poster="portfolio/videos/posters/finance-channel-character.jpg" aria-label="재테크 채널 캐릭터 영상"><source src="portfolio/videos/finance-channel-character.mp4" type="video/mp4"></video><figcaption><strong>재테크 채널 캐릭터 영상</strong><span>Finance Channel Character</span></figcaption></figure>
+                    <figure class="video-shot reveal" data-pf-id="v4"><video controls playsinline preload="none" poster="portfolio/videos/posters/jewelry-character.jpg" aria-label="쥬얼리 캐릭터 영상"><source src="portfolio/videos/jewelry-character.mp4" type="video/mp4"></video><figcaption><strong>쥬얼리 캐릭터 영상</strong><span>Jewelry Character Video</span></figcaption></figure>
+                    <figure class="video-shot reveal" data-pf-id="v5"><video controls playsinline preload="none" poster="portfolio/videos/posters/health-food-character.jpg" aria-label="건강식품 캐릭터 영상"><source src="portfolio/videos/health-food-character.mp4" type="video/mp4"></video><figcaption><strong>건강식품 캐릭터 영상</strong><span>Health Food Character Video</span></figcaption></figure>
+                    <figure class="video-shot reveal" data-pf-id="v6"><video controls playsinline preload="none" poster="portfolio/videos/posters/health-food-character-v2.jpg" aria-label="건강식품 캐릭터 영상"><source src="portfolio/videos/health-food-character-v2.mp4" type="video/mp4"></video><figcaption><strong>건강식품 캐릭터 영상</strong><span>Health Food Character Video</span></figcaption></figure>
                 </div>
             </div>
             <div class="ad-project-gallery" id="ai-ad-projects">
@@ -521,11 +521,11 @@
                     <div><span class="section-tag">AI AD CREATIVE</span><h3>AI 광고소재 &amp; 로고제작</h3></div>
                     <p>제품과 서비스의 특징을 명확하게 전달하도록 제작한 실사형 광고 이미지와 디자인 사례입니다.</p>
                 </div>
-                <div class="ad-gallery-grid">
-                    <figure class="ad-shot reveal"><div class="ad-shot-media"><img src="portfolio/ads/beauty-1-real.png" alt="뷰티1 실사 이미지" loading="lazy"></div><figcaption><strong>뷰티1 실사 이미지</strong><span>Beauty Photoreal Creative 01</span></figcaption></figure>
-                    <figure class="ad-shot reveal"><div class="ad-shot-media"><img src="portfolio/ads/beauty-2-real.png" alt="뷰티2 실사 이미지" loading="lazy"></div><figcaption><strong>뷰티2 실사 이미지</strong><span>Beauty Photoreal Creative 02</span></figcaption></figure>
-                    <figure class="ad-shot reveal"><div class="ad-shot-media"><img src="portfolio/ads/kitchen-product-real.png" alt="주방용품 실사 이미지" loading="lazy"></div><figcaption><strong>주방용품 실사 이미지</strong><span>Kitchen Product Creative</span></figcaption></figure>
-                    <figure class="ad-shot reveal"><div class="ad-shot-media"><img src="portfolio/ads/pro9-realty-logo-design.png" alt="Pro9 Realty 로고 디자인" loading="lazy"></div><figcaption><strong>로고 디자인</strong><span>Pro9 Realty Logo Design</span></figcaption></figure>
+                <div class="ad-gallery-grid" data-pf-gallery="ad">
+                    <figure class="ad-shot reveal" data-pf-id="a1"><div class="ad-shot-media"><img src="portfolio/ads/beauty-1-real.png" alt="뷰티1 실사 이미지" loading="lazy"></div><figcaption><strong>뷰티1 실사 이미지</strong><span>Beauty Photoreal Creative 01</span></figcaption></figure>
+                    <figure class="ad-shot reveal" data-pf-id="a2"><div class="ad-shot-media"><img src="portfolio/ads/beauty-2-real.png" alt="뷰티2 실사 이미지" loading="lazy"></div><figcaption><strong>뷰티2 실사 이미지</strong><span>Beauty Photoreal Creative 02</span></figcaption></figure>
+                    <figure class="ad-shot reveal" data-pf-id="a3"><div class="ad-shot-media"><img src="portfolio/ads/kitchen-product-real.png" alt="주방용품 실사 이미지" loading="lazy"></div><figcaption><strong>주방용품 실사 이미지</strong><span>Kitchen Product Creative</span></figcaption></figure>
+                    <figure class="ad-shot reveal" data-pf-id="a4"><div class="ad-shot-media"><img src="portfolio/ads/pro9-realty-logo-design.png" alt="Pro9 Realty 로고 디자인" loading="lazy"></div><figcaption><strong>로고 디자인</strong><span>Pro9 Realty Logo Design</span></figcaption></figure>
                 </div>
             </div>
             <div class="cardnews-project-gallery" id="cardnews-projects">
@@ -533,12 +533,12 @@
                     <div><span class="section-tag">CARD NEWS PROJECTS</span><h3>카드뉴스 &amp; 원페이지 릴스</h3></div>
                     <p>핵심 메시지를 쉽고 명확하게 전달하는 의료,재테크 분야의 카드뉴스와 원페이지릴스 사례입니다.</p>
                 </div>
-                <div class="cardnews-gallery-grid">
-                    <figure class="cardnews-shot reveal"><div class="cardnews-shot-media"><img src="portfolio/cardnews/dental-1.png" alt="치과 카드뉴스 1" loading="lazy"></div><figcaption><strong>치과1</strong><span>Dental Card News 01</span></figcaption></figure>
-                    <figure class="cardnews-shot reveal"><div class="cardnews-shot-media"><img src="portfolio/cardnews/dental-2.png" alt="치과 카드뉴스 2" loading="lazy"></div><figcaption><strong>치과2</strong><span>Dental Card News 02</span></figcaption></figure>
-                    <figure class="cardnews-shot reveal"><div class="cardnews-shot-media"><img src="portfolio/cardnews/finance-1.png" alt="재테크 카드뉴스 1" loading="lazy"></div><figcaption><strong>재테크1</strong><span>Finance Card News 01</span></figcaption></figure>
-                    <figure class="cardnews-shot reveal"><div class="cardnews-shot-media cn-carousel" aria-roledescription="carousel" aria-label="재테크 카드뉴스 2"><div class="cn-track"><div class="cn-slide"><img src="portfolio/cardnews/finance-2-carousel/01.jpg" alt="재테크 카드뉴스 2 - 표지: 내일 나스닥 선물, 딱 이 4가지만 보고 들어가세요" loading="eager" draggable="false"></div><div class="cn-slide"><img src="portfolio/cardnews/finance-2-carousel/02.jpg" alt="재테크 카드뉴스 2 - 01 금요일 2%대 급락, 이어질까?" loading="lazy" draggable="false"></div><div class="cn-slide"><img src="portfolio/cardnews/finance-2-carousel/03.jpg" alt="재테크 카드뉴스 2 - 02 이번 주 수요일, 금리 인상이 유력해요" loading="lazy" draggable="false"></div><div class="cn-slide"><img src="portfolio/cardnews/finance-2-carousel/04.jpg" alt="재테크 카드뉴스 2 - 03 고용 감소에도 인상 기조는 그대로" loading="lazy" draggable="false"></div><div class="cn-slide"><img src="portfolio/cardnews/finance-2-carousel/05.jpg" alt="재테크 카드뉴스 2 - 04 목요일 밤, 11월 CPI가 나와요" loading="lazy" draggable="false"></div><div class="cn-slide"><img src="portfolio/cardnews/finance-2-carousel/06.jpg" alt="재테크 카드뉴스 2 - 방향 예측보다 일정 체크가 먼저" loading="lazy" draggable="false"></div><div class="cn-slide"><img src="portfolio/cardnews/finance-2-carousel/07.jpg" alt="재테크 카드뉴스 2 - 이번 주 내내 저장해 두세요" loading="lazy" draggable="false"></div></div><button type="button" class="cn-nav cn-prev" aria-label="이전 카드">&#8249;</button><button type="button" class="cn-nav cn-next" aria-label="다음 카드">&#8250;</button><span class="cn-count">1 / 7</span><div class="cn-dots"><button type="button" class="cn-dot is-active" aria-label="1번째 카드"></button><button type="button" class="cn-dot" aria-label="2번째 카드"></button><button type="button" class="cn-dot" aria-label="3번째 카드"></button><button type="button" class="cn-dot" aria-label="4번째 카드"></button><button type="button" class="cn-dot" aria-label="5번째 카드"></button><button type="button" class="cn-dot" aria-label="6번째 카드"></button><button type="button" class="cn-dot" aria-label="7번째 카드"></button></div></div><figcaption><strong>재테크2</strong><span>Finance Card News 02</span></figcaption></figure>
-                    <figure class="cardnews-shot reveal"><div class="cardnews-shot-media"><img src="portfolio/cardnews/finance-3.png" alt="재테크 카드뉴스 3" loading="lazy"></div><figcaption><strong>재테크3</strong><span>Finance Card News 03</span></figcaption></figure>
+                <div class="cardnews-gallery-grid" data-pf-gallery="cardnews">
+                    <figure class="cardnews-shot reveal" data-pf-id="c1"><div class="cardnews-shot-media"><img src="portfolio/cardnews/dental-1.png" alt="치과 카드뉴스 1" loading="lazy"></div><figcaption><strong>치과1</strong><span>Dental Card News 01</span></figcaption></figure>
+                    <figure class="cardnews-shot reveal" data-pf-id="c2"><div class="cardnews-shot-media"><img src="portfolio/cardnews/dental-2.png" alt="치과 카드뉴스 2" loading="lazy"></div><figcaption><strong>치과2</strong><span>Dental Card News 02</span></figcaption></figure>
+                    <figure class="cardnews-shot reveal" data-pf-id="c3"><div class="cardnews-shot-media"><img src="portfolio/cardnews/finance-1.png" alt="재테크 카드뉴스 1" loading="lazy"></div><figcaption><strong>재테크1</strong><span>Finance Card News 01</span></figcaption></figure>
+                    <figure class="cardnews-shot reveal" data-pf-id="c4"><div class="cardnews-shot-media cn-carousel" aria-roledescription="carousel" aria-label="재테크 카드뉴스 2"><div class="cn-track"><div class="cn-slide"><img src="portfolio/cardnews/finance-2-carousel/01.jpg" alt="재테크 카드뉴스 2 - 표지: 내일 나스닥 선물, 딱 이 4가지만 보고 들어가세요" loading="eager" draggable="false"></div><div class="cn-slide"><img src="portfolio/cardnews/finance-2-carousel/02.jpg" alt="재테크 카드뉴스 2 - 01 금요일 2%대 급락, 이어질까?" loading="lazy" draggable="false"></div><div class="cn-slide"><img src="portfolio/cardnews/finance-2-carousel/03.jpg" alt="재테크 카드뉴스 2 - 02 이번 주 수요일, 금리 인상이 유력해요" loading="lazy" draggable="false"></div><div class="cn-slide"><img src="portfolio/cardnews/finance-2-carousel/04.jpg" alt="재테크 카드뉴스 2 - 03 고용 감소에도 인상 기조는 그대로" loading="lazy" draggable="false"></div><div class="cn-slide"><img src="portfolio/cardnews/finance-2-carousel/05.jpg" alt="재테크 카드뉴스 2 - 04 목요일 밤, 11월 CPI가 나와요" loading="lazy" draggable="false"></div><div class="cn-slide"><img src="portfolio/cardnews/finance-2-carousel/06.jpg" alt="재테크 카드뉴스 2 - 방향 예측보다 일정 체크가 먼저" loading="lazy" draggable="false"></div><div class="cn-slide"><img src="portfolio/cardnews/finance-2-carousel/07.jpg" alt="재테크 카드뉴스 2 - 이번 주 내내 저장해 두세요" loading="lazy" draggable="false"></div></div><button type="button" class="cn-nav cn-prev" aria-label="이전 카드">&#8249;</button><button type="button" class="cn-nav cn-next" aria-label="다음 카드">&#8250;</button><span class="cn-count">1 / 7</span><div class="cn-dots"><button type="button" class="cn-dot is-active" aria-label="1번째 카드"></button><button type="button" class="cn-dot" aria-label="2번째 카드"></button><button type="button" class="cn-dot" aria-label="3번째 카드"></button><button type="button" class="cn-dot" aria-label="4번째 카드"></button><button type="button" class="cn-dot" aria-label="5번째 카드"></button><button type="button" class="cn-dot" aria-label="6번째 카드"></button><button type="button" class="cn-dot" aria-label="7번째 카드"></button></div></div><figcaption><strong>재테크2</strong><span>Finance Card News 02</span></figcaption></figure>
+                    <figure class="cardnews-shot reveal" data-pf-id="c5"><div class="cardnews-shot-media"><img src="portfolio/cardnews/finance-3.png" alt="재테크 카드뉴스 3" loading="lazy"></div><figcaption><strong>재테크3</strong><span>Finance Card News 03</span></figcaption></figure>
                 </div>
             </div>
         </div>
@@ -552,14 +552,14 @@
             </div>
             <div class="test-grid">
                 <div class="test-card reveal">
-                    <p class="test-quote">"정말 제가 원하는 영상작업을 정확히 캐치하여 작업해주셨네요!<br>훌륭합니다! 계속 이용하겠습니다. <span style="white-space:nowrap">감사합니다^^"</span></p>
-                    <div class="test-author"><div class="test-avatar" style="background:linear-gradient(135deg,#FCD34D,#4FD8C4);"></div><div><strong>한국엘리베이터(주)</strong></div></div>
+                    <p class="test-quote" data-edit="testi1.quote">"정말 제가 원하는 영상작업을 정확히 캐치하여 작업해주셨네요!<br>훌륭합니다! 계속 이용하겠습니다. <span style="white-space:nowrap">감사합니다^^"</span></p>
+                    <div class="test-author"><div class="test-avatar" style="background:linear-gradient(135deg,#FCD34D,#4FD8C4);"></div><div><strong data-edit="testi1.author">한국엘리베이터(주)</strong></div></div>
                 </div><div class="test-card reveal">
-                    <p class="test-quote">"SNS 운영 대행부터 웹사이트까지, 원스톱으로 해결해주니 업무 효율이 200% 향상됐습니다."</p>
-                    <div class="test-author"><div class="test-avatar" style="background:linear-gradient(135deg,#4FD8C4,#FCD34D);"></div><div><strong>불광사람사랑치과 원장 문정미</strong></div></div>
+                    <p class="test-quote" data-edit="testi2.quote">"SNS 운영 대행부터 웹사이트까지, 원스톱으로 해결해주니 업무 효율이 200% 향상됐습니다."</p>
+                    <div class="test-author"><div class="test-avatar" style="background:linear-gradient(135deg,#4FD8C4,#FCD34D);"></div><div><strong data-edit="testi2.author">불광사람사랑치과 원장 문정미</strong></div></div>
                 </div><div class="test-card reveal">
-                    <p class="test-quote">"좋은 디자인과, 정확한 납기일에 신뢰가 갑니다."</p>
-                    <div class="test-author"><div class="test-avatar" style="background:linear-gradient(135deg,#FCD34D,#4FD8C4);"></div><div><strong>루프트센스 대표 이현우</strong></div></div>
+                    <p class="test-quote" data-edit="testi3.quote">"좋은 디자인과, 정확한 납기일에 신뢰가 갑니다."</p>
+                    <div class="test-author"><div class="test-avatar" style="background:linear-gradient(135deg,#FCD34D,#4FD8C4);"></div><div><strong data-edit="testi3.author">루프트센스 대표 이현우</strong></div></div>
                 </div>
             </div>
         </div>
@@ -703,25 +703,25 @@
             <div class="event-box reveal" id="event">
                 <span class="event-label">EVENT</span>
                 <div class="event-text">
-                    <strong>무료 성장전략 신청 및 Standard 이상 구매고객 10% 추가할인</strong>
-                    <p>대상: 첫 방문고객 · 선착순 10개 업체 · 10곳 마감 시까지</p>
+                    <strong data-edit="event.title">무료 성장전략 신청 및 Standard 이상 구매고객 10% 추가할인</strong>
+                    <p data-edit="event.desc">대상: 첫 방문고객 · 선착순 10개 업체 · 10곳 마감 시까지</p>
                 </div>
                 <a href="#apply" class="btn btn-primary" data-cta="event">무료 진단 신청하기</a>
             </div>
 
             <div class="pkg-grid">
                 <div class="pkg-card reveal">
-                    <h3 class="pkg-name">Basic&nbsp;&nbsp;홍보 시작형</h3>
-                    <p class="pkg-tagline">기본 채널 관리</p>
+                    <h3 class="pkg-name" data-edit="pkg1.name">Basic&nbsp;&nbsp;홍보 시작형</h3>
+                    <p class="pkg-tagline" data-edit="pkg1.tagline">기본 채널 관리</p>
                     <div class="pkg-price">
-                        <span class="price-old">원래 가격 <s>99만원/월</s></span>
-                        <span class="price-new">77만원<small>/월</small></span>
+                        <span class="price-old">원래 가격 <s data-edit="pkg1.old">99만원/월</s></span>
+                        <span class="price-new"><span data-edit="pkg1.new">77만원</span><small>/월</small></span>
                     </div>
                     <div class="pkg-meta">
-                        <span>목표 : SNS 활성화</span>
-                        <span>소상공인 · 1인 사업자</span>
+                        <span data-edit="pkg1.goal">목표 : SNS 활성화</span>
+                        <span data-edit="pkg1.target">소상공인 · 1인 사업자</span>
                     </div>
-                    <ul class="pkg-list">
+                    <ul class="pkg-list" data-edit="pkg1.items" data-edit-type="list">
                         <li>사업모델 · 상품 · 서비스 분석</li>
                         <li>맞춤형 성장전략 및 실행계획</li>
                         <li>사업 초기계정 셋팅</li>
@@ -732,17 +732,17 @@
                 </div>
                 <div class="pkg-card featured reveal">
                     <span class="pkg-flag">추천</span>
-                    <h3 class="pkg-name">Standard&nbsp;&nbsp;고객 유입형</h3>
-                    <p class="pkg-tagline">브랜딩 + 피드 + 릴스 종합 운영</p>
+                    <h3 class="pkg-name" data-edit="pkg2.name">Standard&nbsp;&nbsp;고객 유입형</h3>
+                    <p class="pkg-tagline" data-edit="pkg2.tagline">브랜딩 + 피드 + 릴스 종합 운영</p>
                     <div class="pkg-price">
-                        <span class="price-old">원래 가격 <s>220만원/월</s></span>
-                        <span class="price-new">165만원<small>/월</small></span>
+                        <span class="price-old">원래 가격 <s data-edit="pkg2.old">220만원/월</s></span>
+                        <span class="price-new"><span data-edit="pkg2.new">165만원</span><small>/월</small></span>
                     </div>
                     <div class="pkg-meta">
-                        <span>목표 : 고객 접점 확대</span>
-                        <span>병원·법률사무소·부동산·학원·전문직</span>
+                        <span data-edit="pkg2.goal">목표 : 고객 접점 확대</span>
+                        <span data-edit="pkg2.target">병원·법률사무소·부동산·학원·전문직</span>
                     </div>
-                    <ul class="pkg-list">
+                    <ul class="pkg-list" data-edit="pkg2.items" data-edit-type="list">
                         <li>맞춤형 성장전략 및 실행계획</li>
                         <li>계정 활성화</li>
                         <li>콘텐츠 기획·제작·운영·관리</li>
@@ -752,17 +752,17 @@
                     <a href="#apply" class="btn btn-primary" data-cta="pkg-standard" data-package="Standard 고객 유입형">이 패키지로 진단 신청</a>
                 </div>
                 <div class="pkg-card reveal">
-                    <h3 class="pkg-name">Premium&nbsp;&nbsp;브랜드 성장형</h3>
-                    <p class="pkg-tagline">브랜딩 중심 종합 운영</p>
+                    <h3 class="pkg-name" data-edit="pkg3.name">Premium&nbsp;&nbsp;브랜드 성장형</h3>
+                    <p class="pkg-tagline" data-edit="pkg3.tagline">브랜딩 중심 종합 운영</p>
                     <div class="pkg-price">
-                        <span class="price-old">원래 가격 <s>330만원/월</s></span>
-                        <span class="price-new">275만원<small>/월</small></span>
+                        <span class="price-old">원래 가격 <s data-edit="pkg3.old">330만원/월</s></span>
+                        <span class="price-new"><span data-edit="pkg3.new">275만원</span><small>/월</small></span>
                     </div>
                     <div class="pkg-meta">
-                        <span>목표 : 브랜드 경쟁력 강화</span>
-                        <span>기업·성장 브랜드</span>
+                        <span data-edit="pkg3.goal">목표 : 브랜드 경쟁력 강화</span>
+                        <span data-edit="pkg3.target">기업·성장 브랜드</span>
                     </div>
-                    <ul class="pkg-list">
+                    <ul class="pkg-list" data-edit="pkg3.items" data-edit-type="list">
                         <li>심화형 성장전략 및 실행계획</li>
                         <li>브랜드 강화</li>
                         <li>콘텐츠 기획·제작·운영·관리</li>
@@ -911,12 +911,19 @@
         const label = btn.textContent;
         btn.disabled = true;
         btn.textContent = '전송 중…';
+        // 관리자 페이지 신청 내역에도 저장 (메일 전송과 별개로 진행)
+        try {
+            const v = Object.fromEntries(entries);
+            fetch('/api/lead', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ name: v.name, phone: v.phone, business: v.business, goal: v.goal, package: v.package, message: v.message, consent: !!v['개인정보 수집·이용 동의'], _honey: v._honey, source: 'landing' }) }).catch(() => {});
+        } catch (err) {}
         let ok = false;
         try { ok = await sendWeb3Forms(entries); } catch (err) { ok = false; }
         btn.disabled = false;
         btn.textContent = label;
         form.dataset.sending = '';
         if (ok) {
+            sfsTrack({ t: 'submit' });
             form.reset();
             window.scrollTo({ top: 0, behavior: 'smooth' });
             showToast();
@@ -942,6 +949,27 @@ document.querySelectorAll('.cn-carousel').forEach(function(c){
   var tm;t.addEventListener('scroll',function(){clearTimeout(tm);tm=setTimeout(upd,60)},{passive:true});
   window.addEventListener('resize',function(){t.scrollLeft=cur*t.clientWidth});upd();
 });
+</script>
+<script>
+// 방문·클릭 통계 (관리자 페이지에서 확인)
+function sfsTrack(d) {
+    try {
+        const body = JSON.stringify(d);
+        if (navigator.sendBeacon) navigator.sendBeacon('/api/track', new Blob([body], { type: 'text/plain' }));
+        else fetch('/api/track', { method: 'POST', body, keepalive: true });
+    } catch (e) {}
+}
+(function () {
+    let vid = '';
+    try { vid = localStorage.getItem('sfs_vid') || ''; if (!vid) { vid = Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem('sfs_vid', vid); } } catch (e) {}
+    let ref = '';
+    try { ref = document.referrer ? new URL(document.referrer).hostname : ''; if (ref === location.hostname) ref = ''; } catch (e) {}
+    sfsTrack({ t: 'view', v: vid, r: ref });
+    document.addEventListener('click', function (e) {
+        const a = e.target.closest && e.target.closest('[data-cta]');
+        if (a) sfsTrack({ t: 'click', k: a.getAttribute('data-cta') });
+    }, true);
+})();
 </script>
 </body>
 </html>

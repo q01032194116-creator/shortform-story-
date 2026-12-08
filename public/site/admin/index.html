@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>숏폼스토리 관리자</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050A18;--card:#0E1830;--card2:#13203D;--line:#22325A;--ink:#EAF0FB;--sub:#8AA0C2;--accent:#4FD8C4;--yellow:#FCD34D;--danger:#FF7A7A}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 'Noto Sans KR',system-ui,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--accent)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:0;z-index:5;background:rgba(5,10,24,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;gap:14px;height:60px}
+.brand{font-weight:700;font-size:17px;white-space:nowrap}.brand span{color:var(--accent)}
+nav.tabs{display:flex;gap:4px;overflow-x:auto;flex:1}
+nav.tabs button{background:none;border:0;padding:8px 14px;border-radius:8px;color:var(--sub);white-space:nowrap}
+nav.tabs button.on{background:var(--card2);color:var(--ink);font-weight:700}
+.ghost{background:none;border:1px solid var(--line);border-radius:8px;padding:7px 12px;color:var(--sub);white-space:nowrap}
+.btn{background:var(--accent);color:#04201C;border:0;border-radius:9px;padding:10px 16px;font-weight:700}
+.btn.sm{padding:6px 11px;font-size:13px}
+.btn.line{background:none;border:1px solid var(--line);color:var(--ink)}
+.btn.warn{background:none;border:1px solid #5a2a35;color:var(--danger)}
+.btn:disabled{opacity:.5;cursor:default}
+main{padding:24px 0 80px}
+h1{font-size:22px;margin:0 0 4px}
+.lead{color:var(--sub);margin:0 0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.grid{display:grid;gap:14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.kpi b{display:block;font-size:26px;line-height:1.2}.kpi small{color:var(--sub)}
+label.f{display:block;font-size:13px;color:var(--sub);margin-bottom:5px}
+input[type=text],input[type=password],input[type=search],select,textarea{width:100%;background:#091327;border:1px solid var(--line);border-radius:9px;padding:9px 11px;font-size:16px}
+textarea{min-height:70px;resize:vertical}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.muted{color:var(--sub);font-size:13px}
+.pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:700;background:#16304a;color:var(--accent)}
+.pill.신규{background:#3a2f0a;color:var(--yellow)}.pill.계약{background:#0f3a2c;color:#6EE7B7}.pill.보류{background:#2a2a34;color:#aab}
+.leads{display:grid;gap:12px}
+.lead-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px}
+.lead-card h3{margin:0;font-size:17px}
+.lead-card dl{display:grid;grid-template-columns:5.5em 1fr;gap:4px 10px;margin:10px 0 0;font-size:14px}
+.lead-card dt{color:var(--sub)}.lead-card dd{margin:0;white-space:pre-wrap;word-break:break-word}
+.group{margin-bottom:18px}
+.group h2{font-size:16px;margin:0 0 12px;color:var(--accent)}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.field .row{justify-content:space-between;margin-bottom:5px}
+.field.changed textarea,.field.changed input{border-color:var(--accent)}
+.reset{background:none;border:0;color:var(--sub);font-size:12px;text-decoration:underline;padding:0}
+.savebar{position:sticky;bottom:0;background:rgba(5,10,24,.95);border-top:1px solid var(--line);padding:12px 0;margin-top:18px;display:flex;gap:10px;align-items:center;justify-content:flex-end}
+.pf{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.pf-item{background:var(--card2);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.pf-item .th{aspect-ratio:4/5;background:#0a1224;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.pf-item .th img,.pf-item .th video{width:100%;height:100%;object-fit:cover}
+.pf-item .meta{padding:9px 10px;font-size:13px}
+.pf-item.off{opacity:.4}
+.pf-item input[type=text]{font-size:14px;padding:6px 8px;margin-top:5px}
+.bars{display:flex;align-items:flex-end;gap:3px;height:140px;padding-top:10px}
+.bars div{flex:1;background:var(--accent);border-radius:3px 3px 0 0;min-height:2px;position:relative}
+.bars div.sub{background:#2a4f7a}
+.bl{display:flex;justify-content:space-between;font-size:11px;color:var(--sub);margin-top:4px}
+.hbar{display:grid;grid-template-columns:9em 1fr 3em;gap:8px;align-items:center;font-size:13px;margin:6px 0}
+.hbar i{display:block;height:10px;background:var(--accent);border-radius:5px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+#login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+#login .card{width:100%;max-width:380px}
+.err{color:var(--danger);font-size:13px;min-height:1.2em;margin-top:8px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--accent);color:#04201C;padding:10px 18px;border-radius:10px;font-weight:700;z-index:20;display:none}
+.notice{background:#1a2440;border:1px dashed var(--line);border-radius:12px;padding:14px;color:var(--sub);font-size:14px}
+@media(max-width:760px){.lead-card{grid-template-columns:1fr}.top{height:auto;flex-wrap:wrap;padding:10px 0}nav.tabs{order:3;flex-basis:100%}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<section id="login" hidden>
+  <form class="card" id="loginForm">
+    <div class="brand" style="margin-bottom:6px">숏폼스토리 <span>관리자</span></div>
+    <p class="muted" style="margin-top:0">관리자 비밀번호를 입력해 주세요.</p>
+    <input type="password" id="pw" autocomplete="current-password" placeholder="비밀번호" required>
+    <div class="err" id="loginErr"></div>
+    <button class="btn" style="width:100%;margin-top:8px" type="submit">로그인</button>
+  </form>
+</section>
+
+<div id="app" hidden>
+<header><div class="wrap top">
+  <div class="brand">숏폼스토리 <span>관리자</span></div>
+  <nav class="tabs" id="tabs">
+    <button data-tab="leads" class="on">신청 내역</button>
+    <button data-tab="content">문구·가격</button>
+    <button data-tab="portfolio">포트폴리오</button>
+    <button data-tab="stats">통계</button>
+  </nav>
+  <a class="ghost" href="/" target="_blank" rel="noopener">사이트 보기</a>
+  <button class="ghost" id="logout">로그아웃</button>
+</div></header>
+
+<main class="wrap">
+  <!-- 신청 내역 -->
+  <section data-panel="leads">
+    <h1>신청 내역</h1>
+    <p class="lead">무료 진단 신청이 들어오면 여기에 쌓입니다. 상담 상태와 메모를 남겨 관리하세요.</p>
+    <div class="kpis" id="leadKpis"></div>
+    <div class="row" style="margin-bottom:14px">
+      <input type="search" id="leadQ" placeholder="이름·연락처·업종 검색" style="flex:1;min-width:180px">
+      <select id="leadF" style="width:auto"><option value="">전체 상태</option></select>
+      <button class="btn line sm" id="leadReload">새로고침</button>
+      <button class="btn line sm" id="leadCsv">엑셀(CSV) 받기</button>
+    </div>
+    <div class="leads" id="leadList"><p class="muted">불러오는 중…</p></div>
+  </section>
+
+  <!-- 문구·가격 -->
+  <section data-panel="content" hidden>
+    <h1>문구·가격 수정</h1>
+    <p class="lead">고친 뒤 <b>저장</b>을 누르면 1분 안에 사이트에 반영됩니다. 줄바꿈은 그대로 반영되고, <b>**강조**</b>처럼 별표 두 개로 감싸면 강조색이 들어갑니다.</p>
+    <div id="contentForm"><p class="muted">불러오는 중…</p></div>
+    <div class="savebar"><span class="muted" id="contentState"></span><button class="btn" id="contentSave">저장</button></div>
+  </section>
+
+  <!-- 포트폴리오 -->
+  <section data-panel="portfolio" hidden>
+    <h1>포트폴리오 관리</h1>
+    <p class="lead">기존 작품은 숨기거나 다시 보이게 할 수 있고, 새 영상·이미지를 올려 추가할 수 있습니다. 바꾼 뒤 <b>저장</b>을 눌러 주세요.</p>
+    <div class="card group">
+      <h2>새 작품 올리기</h2>
+      <div class="fields">
+        <div><label class="f">들어갈 곳</label><select id="upGallery"><option value="video">AI 영상제작</option><option value="ad">AI 광고소재 &amp; 로고</option><option value="cardnews">카드뉴스 &amp; 원페이지 릴스</option></select></div>
+        <div><label class="f">제목</label><input type="text" id="upTitle" placeholder="예: 치과 홍보 영상"></div>
+        <div><label class="f">영문 부제 (선택)</label><input type="text" id="upSub" placeholder="예: Dental Promotion Video"></div>
+        <div><label class="f">파일 (영상 mp4 또는 이미지)</label><input type="file" id="upFile" accept="video/mp4,video/webm,video/quicktime,image/*"></div>
+        <div><label class="f">영상 첫 화면 이미지 (선택)</label><input type="file" id="upPoster" accept="image/*"></div>
+      </div>
+      <div class="row" style="margin-top:12px"><button class="btn" id="upBtn">올리기</button><span class="muted" id="upState">영상은 50MB 이하로 줄여 올리면 사이트가 빨리 뜹니다.</span></div>
+    </div>
+    <div id="pfLists"><p class="muted">불러오는 중…</p></div>
+    <div class="savebar"><span class="muted" id="pfState"></span><button class="btn" id="pfSave">저장</button></div>
+  </section>
+
+  <!-- 통계 -->
+  <section data-panel="stats" hidden>
+    <h1>방문·클릭 통계</h1>
+    <p class="lead">최근 30일 기준입니다. 날짜는 한국 시간입니다.</p>
+    <div id="statsBody"><p class="muted">불러오는 중…</p></div>
+  </section>
+</main>
+</div>
+<div class="toast" id="toast"></div>
+
+<script type="module">
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const toast = (t, bad) => { const el = $('#toast'); el.textContent = t; el.style.background = bad ? '#FF7A7A' : ''; el.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(() => el.style.display = 'none', 2600); };
+async function api(path, opt = {}) {
+  const r = await fetch(path, { credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, ...opt });
+  const j = await r.json().catch(() => ({}));
+  if (r.status === 401) { showLogin(); throw new Error(j.error || '로그인이 필요합니다.'); }
+  if (!r.ok) throw new Error(j.error || ('오류 ' + r.status));
+  return j;
+}
+
+// ---------- 로그인 ----------
+let status = {};
+function showLogin() { $('#app').hidden = true; $('#login').hidden = false; $('#pw').focus(); }
+async function boot() {
+  status = await fetch('/api/admin/me', { credentials: 'same-origin' }).then(r => r.json()).catch(() => ({}));
+  if (!status.admin) return showLogin();
+  $('#login').hidden = true; $('#app').hidden = false;
+  openTab(location.hash.slice(1) || 'leads');
+}
+$('#loginForm').addEventListener('submit', async e => {
+  e.preventDefault(); $('#loginErr').textContent = '';
+  const r = await fetch('/api/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ password: $('#pw').value }) });
+  if (!r.ok) { $('#loginErr').textContent = (await r.json().catch(() => ({}))).error || '로그인에 실패했습니다.'; return; }
+  $('#pw').value = ''; boot();
+});
+$('#logout').addEventListener('click', async () => { await fetch('/api/login', { method: 'DELETE' }); showLogin(); });
+
+// ---------- 탭 ----------
+const loaded = {};
+function openTab(t) {
+  if (!['leads', 'content', 'portfolio', 'stats'].includes(t)) t = 'leads';
+  document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === t));
+  document.querySelectorAll('[data-panel]').forEach(p => p.hidden = p.dataset.panel !== t);
+  if (location.hash.slice(1) !== t) history.replaceState(null, '', '#' + t);
+  if (!loaded[t]) { loaded[t] = true; ({ leads: loadLeads, content: loadContent, portfolio: loadPortfolio, stats: loadStats })[t](); }
+}
+document.querySelectorAll('#tabs button').forEach(b => b.addEventListener('click', () => openTab(b.dataset.tab)));
+
+// ---------- 신청 내역 ----------
+const STATUSES = ['신규', '연락함', '상담중', '계약', '보류'];
+let leads = [];
+STATUSES.forEach(s => $('#leadF').insertAdjacentHTML('beforeend', `<option>${s}</option>`));
+async function loadLeads() {
+  $('#leadList').innerHTML = '<p class="muted">불러오는 중…</p>';
+  try { leads = (await api('/api/admin/leads')).leads; renderLeads(); }
+  catch (e) { $('#leadList').innerHTML = `<p class="notice">${esc(e.message)}</p>`; }
+}
+function renderLeads() {
+  const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+  const week = Date.now() - 7 * 864e5;
+  const c = s => leads.filter(l => l.status === s).length;
+  $('#leadKpis').innerHTML = [
+    ['전체 신청', leads.length], ['오늘', leads.filter(l => kst(l.createdAt).startsWith(today)).length],
+    ['최근 7일', leads.filter(l => Date.parse(l.createdAt) > week).length], ['신규(미연락)', c('신규')], ['계약', c('계약')]
+  ].map(([k, v]) => `<div class="kpi"><small>${k}</small><b>${v}</b></div>`).join('');
+  const q = $('#leadQ').value.trim().toLowerCase(), f = $('#leadF').value;
+  const rows = leads.filter(l => (!f || l.status === f) && (!q || [l.name, l.phone, l.business, l.message].join(' ').toLowerCase().includes(q)));
+  if (!rows.length) { $('#leadList').innerHTML = `<p class="notice">${leads.length ? '조건에 맞는 신청이 없습니다.' : '아직 저장된 신청이 없습니다. 이 기능을 켠 뒤부터 들어오는 신청이 쌓입니다.'}</p>`; return; }
+  $('#leadList').innerHTML = rows.map((l, i) => `
+    <article class="lead-card" data-p="${esc(l._pathname)}">
+      <div>
+        <div class="row" style="justify-content:space-between"><h3>${esc(l.name)}</h3><span class="pill ${esc(l.status)}">${esc(l.status)}</span></div>
+        <div class="muted">${esc(kst(l.createdAt).replace('T', ' ').slice(0, 16))} 신청</div>
+        <dl>
+          <dt>연락처</dt><dd><a href="tel:${esc(l.phone)}">${esc(l.phone)}</a></dd>
+          <dt>업종</dt><dd>${esc(l.business || '-')}</dd>
+          <dt>목표</dt><dd>${esc(l.goal || '-')}</dd>
+          <dt>패키지</dt><dd>${esc(l.package || '-')}</dd>
+          <dt>채널·고민</dt><dd>${esc(l.message || '-')}</dd>
+        </dl>
+      </div>
+      <div class="grid" style="gap:8px">
+        <div><label class="f">상담 상태</label><select class="st">${STATUSES.map(s => `<option${s === l.status ? ' selected' : ''}>${s}</option>`).join('')}</select></div>
+        <div><label class="f">메모</label><textarea class="memo" placeholder="통화 내용, 다음 연락일 등">${esc(l.memo)}</textarea></div>
+        <div class="row" style="justify-content:space-between"><button class="btn line sm del">삭제</button><button class="btn sm save">저장</button></div>
+      </div>
+    </article>`).join('');
+}
+function kst(iso) { return iso ? new Date(Date.parse(iso) + 9 * 3600e3).toISOString() : ''; }
+$('#leadList').addEventListener('click', async e => {
+  const card = e.target.closest('.lead-card'); if (!card) return;
+  const pathname = card.dataset.p, lead = leads.find(l => l._pathname === pathname);
+  if (e.target.classList.contains('save')) {
+    e.target.disabled = true;
+    try {
+      const r = await api('/api/admin/leads', { method: 'PATCH', body: JSON.stringify({ pathname, status: card.querySelector('.st').value, memo: card.querySelector('.memo').value }) });
+      Object.assign(lead, r.lead); renderLeads(); toast('저장했습니다');
+    } catch (err) { toast(err.message, 1); e.target.disabled = false; }
+  }
+  if (e.target.classList.contains('del')) {
+    if (!(await confirmBox(`${lead.name}님 신청을 삭제할까요? 되돌릴 수 없습니다.`))) return;
+    try { await api('/api/admin/leads', { method: 'DELETE', body: JSON.stringify({ pathname }) }); leads = leads.filter(l => l !== lead); renderLeads(); toast('삭제했습니다'); }
+    catch (err) { toast(err.message, 1); }
+  }
+});
+$('#leadQ').addEventListener('input', renderLeads); $('#leadF').addEventListener('change', renderLeads);
+$('#leadReload').addEventListener('click', loadLeads);
+$('#leadCsv').addEventListener('click', () => {
+  const cols = [['신청일시', l => kst(l.createdAt).replace('T', ' ').slice(0, 16)], ['이름', l => l.name], ['연락처', l => l.phone], ['업종', l => l.business], ['목표', l => l.goal], ['패키지', l => l.package], ['채널·고민', l => l.message], ['상태', l => l.status], ['메모', l => l.memo]];
+  const csv = '﻿' + [cols.map(c => c[0]), ...leads.map(l => cols.map(c => c[1](l) || ''))].map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\r\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = `신청내역_${new Date().toISOString().slice(0, 10)}.csv`; a.click();
+});
+function confirmBox(msg) { return Promise.resolve(window.confirm(msg)); }
+
+// ---------- 사이트 원본 읽기 ----------
+let siteDoc;
+async function site() {
+  if (!siteDoc) siteDoc = new DOMParser().parseFromString(await fetch('/index.html', { cache: 'no-store' }).then(r => r.text()), 'text/html');
+  return siteDoc;
+}
+function toText(el, key) {
+  if (key.endsWith('.items')) return [...el.querySelectorAll('li')].map(li => li.textContent.trim()).join('\n');
+  const c = el.cloneNode(true);
+  c.querySelectorAll('br').forEach(b => b.replaceWith('\n'));
+  c.querySelectorAll('em').forEach(m => m.replaceWith('**' + m.textContent + '**'));
+  return c.textContent.replace(/ /g, ' ').replace(/[ \t]+\n/g, '\n').trim();
+}
+
+// ---------- 문구·가격 ----------
+const GROUPS = [
+  ['첫 화면', [['hero.title', '큰 제목'], ['hero.desc', '제목 아래 문구']]],
+  ['이벤트', [['event.title', '이벤트 제목'], ['event.desc', '이벤트 대상·기간']]],
+  ...[1, 2, 3].map(n => [`패키지 ${n} (${['Basic', 'Standard', 'Premium'][n - 1]})`, [[`pkg${n}.name`, '패키지 이름'], [`pkg${n}.tagline`, '한 줄 소개'], [`pkg${n}.old`, '원래 가격 (취소선)'], [`pkg${n}.new`, '할인 가격 (/월 앞 숫자)'], [`pkg${n}.goal`, '목표'], [`pkg${n}.target`, '대상'], [`pkg${n}.items`, '포함 항목 (한 줄에 하나)']]]),
+  ['고객 후기', [1, 2, 3].flatMap(n => [[`testi${n}.quote`, `후기 ${n} 내용`], [`testi${n}.author`, `후기 ${n} 작성자`]])]
+];
+let defaults = {}, saved = {};
+async function loadContent() {
+  try {
+    const [doc, c] = await Promise.all([site(), api('/api/admin/content')]);
+    saved = c.content || {};
+    doc.querySelectorAll('[data-edit]').forEach(el => defaults[el.dataset.edit] = toText(el, el.dataset.edit));
+    $('#contentForm').innerHTML = GROUPS.map(([g, fs]) => `<div class="card group"><h2>${g}</h2><div class="fields">${fs.map(([k, label]) => {
+      const v = saved[k] ?? defaults[k] ?? '';
+      const multi = k.endsWith('.items') || k.endsWith('.quote') || k === 'hero.title' || k === 'event.title';
+      const rows = k.endsWith('.items') ? 6 : 3;
+      return `<div class="field" data-k="${k}"><div class="row"><label class="f" for="f-${k}">${label}</label><button class="reset" type="button">원래대로</button></div>${multi ? `<textarea id="f-${k}" rows="${rows}">${esc(v)}</textarea>` : `<input type="text" id="f-${k}" value="${esc(v)}">`}</div>`;
+    }).join('')}</div></div>`).join('');
+    markChanged();
+  } catch (e) { $('#contentForm').innerHTML = `<p class="notice">${esc(e.message)}</p>`; }
+}
+function markChanged() {
+  let n = 0;
+  document.querySelectorAll('#contentForm .field').forEach(f => {
+    const k = f.dataset.k, v = f.querySelector('input,textarea').value;
+    const ch = v.trim() !== (defaults[k] || '').trim(); f.classList.toggle('changed', ch); if (ch) n++;
+  });
+  $('#contentState').textContent = n ? `사이트 기본값과 다른 항목 ${n}개` : '모두 기본값입니다';
+}
+$('#contentForm').addEventListener('input', markChanged);
+$('#contentForm').addEventListener('click', e => {
+  if (!e.target.classList.contains('reset')) return;
+  const f = e.target.closest('.field'); f.querySelector('input,textarea').value = defaults[f.dataset.k] || ''; markChanged();
+});
+$('#contentSave').addEventListener('click', async () => {
+  const content = {};
+  document.querySelectorAll('#contentForm .field').forEach(f => {
+    const k = f.dataset.k, v = f.querySelector('input,textarea').value;
+    if (v.trim() && v.trim() !== (defaults[k] || '').trim()) content[k] = v;
+  });
+  $('#contentSave').disabled = true;
+  try { await api('/api/admin/content', { method: 'PUT', body: JSON.stringify({ content }) }); saved = content; toast('저장했습니다. 1분 안에 사이트에 반영됩니다'); }
+  catch (e) { toast(e.message, 1); }
+  $('#contentSave').disabled = false;
+});
+
+// ---------- 포트폴리오 ----------
+const GNAME = { video: 'AI 영상제작', ad: 'AI 광고소재 & 로고', cardnews: '카드뉴스 & 원페이지 릴스' };
+let pf = { hidden: [], items: [] }, base = [];
+async function loadPortfolio() {
+  try {
+    const [doc, p] = await Promise.all([site(), api('/api/admin/portfolio')]);
+    pf = p.portfolio || { hidden: [], items: [] }; pf.hidden ||= []; pf.items ||= [];
+    base = [...doc.querySelectorAll('[data-pf-id]')].map(fig => {
+      const img = fig.querySelector('img'), vid = fig.querySelector('video');
+      return { id: fig.dataset.pfId, gallery: fig.closest('[data-pf-gallery]').dataset.pfGallery, title: fig.querySelector('figcaption strong')?.textContent || '',
+        thumb: vid ? vid.getAttribute('poster') : img?.getAttribute('src'), more: fig.querySelectorAll('img').length > 1 ? `${fig.querySelectorAll('img').length}장 캐러셀` : '' };
+    });
+    renderPf();
+  } catch (e) { $('#pfLists').innerHTML = `<p class="notice">${esc(e.message)}</p>`; }
+}
+function renderPf() {
+  $('#pfLists').innerHTML = Object.keys(GNAME).map(g => `<div class="card group"><h2>${GNAME[g]}</h2><div class="pf">${
+    base.filter(b => b.gallery === g).map(b => { const off = pf.hidden.includes(b.id); return `<div class="pf-item${off ? ' off' : ''}"><div class="th">${b.thumb ? `<img src="/${esc(b.thumb)}" alt="" loading="lazy">` : ''}</div><div class="meta"><b>${esc(b.title)}</b>${b.more ? `<div class="muted">${b.more}</div>` : ''}<div class="row" style="margin-top:6px"><button class="btn sm ${off ? '' : 'line'}" data-toggle="${b.id}">${off ? '다시 보이기' : '숨기기'}</button></div></div></div>`; }).join('')
+  }${pf.items.filter(i => i.gallery === g).map(i => `<div class="pf-item" data-new="${esc(i.id)}"><div class="th">${i.kind === 'video' ? (i.poster ? `<img src="${esc(i.poster)}" alt="">` : `<video src="${esc(i.src)}#t=0.1" muted preload="metadata"></video>`) : `<img src="${esc(i.src)}" alt="">`}</div><div class="meta"><span class="pill">새로 추가</span><input type="text" class="nt" value="${esc(i.title)}" aria-label="제목"><input type="text" class="ns" value="${esc(i.subtitle)}" placeholder="영문 부제" aria-label="영문 부제"><div class="row" style="margin-top:6px"><button class="btn warn sm" data-remove="${esc(i.id)}">삭제</button></div></div></div>`).join('')}</div></div>`).join('');
+}
+$('#pfLists').addEventListener('click', e => {
+  const t = e.target.dataset.toggle, r = e.target.dataset.remove;
+  if (t) { pf.hidden = pf.hidden.includes(t) ? pf.hidden.filter(x => x !== t) : [...pf.hidden, t]; renderPf(); $('#pfState').textContent = '저장하지 않은 변경이 있습니다'; }
+  if (r) { pf.items = pf.items.filter(i => i.id !== r); renderPf(); $('#pfState').textContent = '저장하지 않은 변경이 있습니다 (저장하면 파일도 지워집니다)'; }
+});
+$('#pfLists').addEventListener('input', e => {
+  const card = e.target.closest('[data-new]'); if (!card) return;
+  const it = pf.items.find(i => i.id === card.dataset.new);
+  if (e.target.classList.contains('nt')) it.title = e.target.value;
+  if (e.target.classList.contains('ns')) it.subtitle = e.target.value;
+  $('#pfState').textContent = '저장하지 않은 변경이 있습니다';
+});
+let blobClient;
+async function uploadFile(file, folder, onPct) {
+  blobClient ||= await import('https://esm.sh/@vercel/blob@2.8.0/client');
+  const safe = file.name.replace(/[^\w.\-]/g, '_').slice(-60) || 'file';
+  const r = await blobClient.upload(`portfolio/uploads/${folder}/${safe}`, file, { access: 'public', handleUploadUrl: '/api/admin/upload', multipart: file.size > 20 * 1024 * 1024, onUploadProgress: p => onPct(Math.round(p.percentage)) });
+  return r.url;
+}
+$('#upBtn').addEventListener('click', async () => {
+  const file = $('#upFile').files[0], poster = $('#upPoster').files[0], title = $('#upTitle').value.trim();
+  if (!file) return toast('올릴 파일을 골라 주세요', 1);
+  if (!title) return toast('제목을 적어 주세요', 1);
+  const kind = file.type.startsWith('video') ? 'video' : 'image', g = $('#upGallery').value;
+  $('#upBtn').disabled = true;
+  try {
+    const src = await uploadFile(file, g, p => $('#upState').textContent = `올리는 중… ${p}%`);
+    let posterUrl = '';
+    if (kind === 'video' && poster) posterUrl = await uploadFile(poster, g, p => $('#upState').textContent = `첫 화면 이미지 올리는 중… ${p}%`);
+    pf.items.push({ id: 'u' + Date.now().toString(36), gallery: g, kind, src, poster: posterUrl, title, subtitle: $('#upSub').value.trim() });
+    await api('/api/admin/portfolio', { method: 'PUT', body: JSON.stringify({ portfolio: pf }) });
+    renderPf(); ['#upFile', '#upPoster', '#upTitle', '#upSub'].forEach(s => $(s).value = '');
+    $('#upState').textContent = '올리고 저장했습니다. 1분 안에 사이트에 나타납니다.'; toast('추가했습니다');
+  } catch (e) { $('#upState').textContent = '실패: ' + e.message; toast('올리지 못했습니다', 1); }
+  $('#upBtn').disabled = false;
+});
+$('#pfSave').addEventListener('click', async () => {
+  $('#pfSave').disabled = true;
+  try { await api('/api/admin/portfolio', { method: 'PUT', body: JSON.stringify({ portfolio: pf }) }); $('#pfState').textContent = ''; toast('저장했습니다. 1분 안에 사이트에 반영됩니다'); }
+  catch (e) { toast(e.message, 1); }
+  $('#pfSave').disabled = false;
+});
+
+// ---------- 통계 ----------
+const CTA = { hero: '첫 화면 진단 버튼', 'hero-portfolio': '첫 화면 Portfolio', nav: '상단 메뉴 신청', sticky: '모바일 하단 버튼', event: '이벤트 신청', 'pkg-basic': 'Basic 패키지', 'pkg-standard': 'Standard 패키지', 'pkg-premium': 'Premium 패키지', 'form-submit': '신청서 제출 버튼', kakao: '카카오톡', tel: '전화', email: '이메일', instagram: '인스타그램', youtube: '유튜브' };
+async function loadStats() {
+  try {
+    const [s, l] = await Promise.all([api('/api/admin/stats'), leads.length ? { leads } : api('/api/admin/leads')]);
+    leads = l.leads;
+    const days = s.days, lc = Object.fromEntries(days.map(d => [d, 0]));
+    leads.forEach(x => { const d = kst(x.createdAt).slice(0, 10); if (d in lc) lc[d]++; });
+    const byPkg = {}; leads.forEach(x => byPkg[x.package || '미선택'] = (byPkg[x.package || '미선택'] || 0) + 1);
+    const hb = (o, labels = {}) => { const e = Object.entries(o).sort((a, b) => b[1] - a[1]); const m = Math.max(1, ...e.map(x => x[1])); return e.length ? e.map(([k, v]) => `<div class="hbar"><span>${esc(labels[k] || k)}</span><i style="width:${v / m * 100}%"></i><b>${v}</b></div>`).join('') : '<p class="muted">아직 데이터가 없습니다.</p>'; };
+    const bars = (vals) => { const m = Math.max(1, ...vals); return `<div class="bars">${vals.map((v, i) => `<div style="height:${v / m * 100}%" title="${days[i]}: ${v}"></div>`).join('')}</div><div class="bl"><span>${days[0].slice(5)}</span><span>${days[days.length - 1].slice(5)}</span></div>`; };
+    let html = '';
+    if (s.connected && s.traffic) {
+      const t = s.traffic, sum = (k, n = 30) => t.slice(-n).reduce((a, d) => a + (d[k] || 0), 0);
+      const clicks = {}, refs = {};
+      t.forEach(d => { for (const [k, v] of Object.entries(d.clicks)) clicks[k] = (clicks[k] || 0) + v; for (const [k, v] of Object.entries(d.refs)) refs[k] = (refs[k] || 0) + v; });
+      const v30 = sum('visitors'), sub30 = sum('submits');
+      html += `<div class="kpis">${[['오늘 방문자', t.at(-1).visitors], ['7일 방문자', sum('visitors', 7)], ['30일 방문자', v30], ['30일 페이지 조회', sum('views')], ['30일 신청', sub30], ['신청 전환율', v30 ? (sub30 / v30 * 100).toFixed(1) + '%' : '-']].map(([k, v]) => `<div class="kpi"><small>${k}</small><b>${v}</b></div>`).join('')}</div>
+      <div class="card group"><h2>일별 방문자</h2>${bars(t.map(d => d.visitors))}</div>
+      <div class="two"><div class="card group"><h2>버튼 클릭 (30일)</h2>${hb(clicks, CTA)}</div><div class="card group"><h2>어디서 왔나 (30일)</h2>${hb(refs, { direct: '직접 접속·앱' })}</div></div>`;
+    } else {
+      html += `<div class="notice group"><b style="color:var(--ink)">방문자·클릭 통계가 아직 꺼져 있습니다.</b><br>Vercel 대시보드에서 무료 통계 저장소(Upstash Redis)를 이 프로젝트에 연결하면 그 순간부터 방문자 수, 버튼 클릭, 유입 경로가 여기에 쌓입니다. 아래 신청 통계는 지금도 볼 수 있습니다.${s.error ? '<br>' + esc(s.error) : ''}</div>`;
+    }
+    html += `<div class="two"><div class="card group"><h2>일별 신청 (30일)</h2>${bars(days.map(d => lc[d]))}</div><div class="card group"><h2>관심 패키지별 신청</h2>${hb(byPkg)}</div></div>`;
+    $('#statsBody').innerHTML = html;
+  } catch (e) { $('#statsBody').innerHTML = `<p class="notice">${esc(e.message)}</p>`; }
+}
+
+boot();
+}
+</script>
+</body>
+</html>
