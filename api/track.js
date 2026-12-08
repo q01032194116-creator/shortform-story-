@@ -1,25 +1,34 @@
-import { redis, redisConf, kstDay } from './_lib.js';
+import crypto from 'node:crypto';
+import { put, kstMonth } from './_lib.js';
 
+const MILESTONES = [25, 50, 75, 100];
+
+// 방문 행동 묶음 1건 = Blob 기록 파일 1개
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
-  if (req.method !== 'POST' || !redisConf()) return res.status(204).end();
+  if (req.method !== 'POST') return res.status(405).end();
   let b = req.body;
-  if (typeof b === 'string') { try { b = JSON.parse(b); } catch { b = {}; } }
-  b = b || {};
-  const day = kstDay(), ttl = 400 * 86400;
-  const k = String(b.k || '').replace(/[^\w\-]/g, '').slice(0, 40);
-  const vid = String(b.v || '').replace(/[^\w\-]/g, '').slice(0, 40);
-  const cmds = [];
-  if (b.t === 'view') {
-    cmds.push(['INCR', `st:${day}:view`], ['EXPIRE', `st:${day}:view`, ttl]);
-    if (vid) cmds.push(['PFADD', `st:${day}:uv`, vid], ['EXPIRE', `st:${day}:uv`, ttl]);
-    const ref = String(b.r || '').slice(0, 60).replace(/[^\w.\-]/g, '') || 'direct';
-    cmds.push(['HINCRBY', `st:${day}:ref`, ref, 1], ['EXPIRE', `st:${day}:ref`, ttl]);
-  } else if (b.t === 'click' && k) {
-    cmds.push(['HINCRBY', `st:${day}:click`, k, 1], ['EXPIRE', `st:${day}:click`, ttl]);
-  } else if (b.t === 'submit') {
-    cmds.push(['INCR', `st:${day}:submit`], ['EXPIRE', `st:${day}:submit`, ttl]);
+  if (typeof b === 'string') { try { b = JSON.parse(b); } catch { b = null; } }
+  if (!b || typeof b !== 'object') return res.status(204).end();
+  const rec = {
+    vid: String(b.vid || '').replace(/[^\w-]/g, '').slice(0, 40),
+    open: b.open === true,
+    act: b.act === true,
+    click: b.click === true,
+    scroll: Array.isArray(b.scroll) ? [...new Set(b.scroll.map(Number).filter(n => MILESTONES.includes(n)))] : [],
+    utm: String(b.utm || '').trim().toLowerCase().replace(/[^\w.\-가-힣]/g, '').slice(0, 40) || 'direct',
+    test: b.test === true,
+    at: new Date().toISOString()
+  };
+  if (!rec.vid || (!rec.open && !rec.act && !rec.click && !rec.scroll.length)) return res.status(204).end();
+  const now = new Date();
+  const ts = new Date(now.getTime() + 9 * 3600e3).toISOString().replace(/[-:TZ.]/g, '').slice(0, 17);
+  try {
+    await put(`rec/${kstMonth(now)}/${ts}-${crypto.randomBytes(5).toString('hex')}.json`, JSON.stringify(rec), {
+      access: 'private', contentType: 'application/json', addRandomSuffix: false
+    });
+  } catch (e) {
+    console.error('track save failed', e?.message);
   }
-  try { if (cmds.length) await redis(cmds); } catch (e) {}
   res.status(204).end();
 }

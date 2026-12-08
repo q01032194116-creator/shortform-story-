@@ -1,5 +1,5 @@
 import crypto from 'node:crypto';
-import { put, body, LEADS } from './_lib.js';
+import { put, body } from './_lib.js';
 
 const FIELDS = ['name', 'phone', 'business', 'goal', 'package', 'message'];
 
@@ -14,7 +14,7 @@ export default async function handler(req, res) {
   if (!lead.name || !lead.phone) return res.status(400).json({ error: '이름과 연락처가 필요합니다.' });
   const ts = lead.createdAt.replace(/[-:.TZ]/g, '').slice(0, 14);
   await put(`leads/${ts}-${lead.id.slice(0, 8)}.json`, JSON.stringify(lead), {
-    access: 'private', contentType: 'application/json', addRandomSuffix: true, ...LEADS()
+    access: 'private', contentType: 'application/json', addRandomSuffix: true
   });
   res.status(200).json({ ok: true });
 }
