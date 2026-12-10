@@ -63,7 +63,7 @@
 
         /* Hero */
         .hero { position: relative; isolation: isolate; min-height: clamp(560px, calc(100vh - 200px), 720px); padding-top: 6rem; padding-bottom: 4rem; text-align: left; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; overflow: visible; clip-path: inset(0 -100vw); }
-        .hero::before { content: ''; position: absolute; top: -6%; bottom: -6%; left: 50%; width: 100vw; transform: translate3d(-50%,0,0) scale(1.04); transform-origin: 72% 55%; z-index: -2; background: var(--bg-canvas) url('hero-bg-studio-camera-v12.jpg') 72% 45% / cover no-repeat; filter: brightness(1.02) saturate(1.05); animation: hero-camera-move 10s ease-in-out infinite alternate both; will-change: transform; backface-visibility: hidden; }
+        .hero::before { content: ''; position: absolute; top: -6%; bottom: -6%; left: 50%; width: 100vw; transform: translate3d(-50%,0,0) scale(1.04); transform-origin: 72% 55%; z-index: -2; background: var(--bg-canvas) url('hero-bg-wave6-v21.jpg') 50% 60% / cover no-repeat; filter: brightness(1.02) saturate(1.05); animation: hero-camera-move 10s ease-in-out infinite alternate both; will-change: transform; backface-visibility: hidden; }
         .hero::after { content: ''; position: absolute; top: 0; bottom: 0; left: 50%; width: 100vw; transform: translateX(-50%); z-index: -1; background: linear-gradient(90deg, rgba(7,20,47,0.94) 0%, rgba(7,20,47,0.86) 28%, rgba(7,20,47,0.6) 44%, rgba(7,20,47,0.22) 60%, rgba(7,20,47,0) 76%), linear-gradient(0deg, rgba(7,20,47,0.75) 0%, rgba(7,20,47,0) 22%); }
         @keyframes hero-camera-move {
             0% { transform: translate3d(-50%,0,0) scale(1.03); }
